@@ -3,6 +3,7 @@
   "outputDirectory": ".",
   "cleanUrls": false,
   "rewrites": [
+    { "source": "/", "destination": "/index.html" },
     { "source": "/public/index.html", "destination": "/index.html" },
     { "source": "/public", "destination": "/index.html" }
   ]
