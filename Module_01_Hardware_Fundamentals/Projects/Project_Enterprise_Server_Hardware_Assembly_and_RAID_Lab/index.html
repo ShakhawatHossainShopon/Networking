@@ -15,7 +15,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-page); color: var(--text-main); line-height: 1.65; padding: 1.5rem 1rem;
+            background-color: var(--bg-page); color: var(--text-main); line-height: 1.7; padding: 1.5rem 1rem;
         }
         .container { max-width: 900px; margin: 0 auto; }
         .nav-bar { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
@@ -24,16 +24,22 @@
             text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 0.85rem;
             background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
         }
+        .topic-badge {
+            display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--accent);
+            background: var(--accent-light); border: 1px solid var(--accent-border);
+            padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase;
+        }
         .project-badge {
             display: inline-block; font-size: 0.8rem; font-weight: 700; color: #16a34a;
             background: #f0fdf4; border: 1px solid #bbf7d0;
             padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase;
         }
         header.guide-header {
-            background: var(--bg-card); border: 1px solid var(--border); border-left: 5px solid #16a34a;
+            background: var(--bg-card); border: 1px solid var(--border); border-left: 5px solid var(--accent);
             border-radius: 12px; padding: 1.75rem; margin-bottom: 2rem;
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
         }
+        header.guide-header.lab { border-left-color: #16a34a; }
         header.guide-header h1 { font-size: 1.65rem; color: var(--primary); margin: 0.65rem 0 0.5rem 0; line-height: 1.35; }
         header.guide-header .meta { font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 1.25rem; flex-wrap: wrap; }
         .section-card {
@@ -42,16 +48,18 @@
         }
         .section-card h2 {
             font-size: 1.3rem; color: var(--primary); margin-bottom: 1rem; padding-bottom: 0.5rem;
-            border-bottom: 2px solid #bbf7d0; display: flex; align-items: center; gap: 0.5rem;
+            border-bottom: 2px solid var(--accent-light); display: flex; align-items: center; gap: 0.5rem;
         }
         .section-card h3 { font-size: 1.1rem; color: #1e293b; margin: 1.25rem 0 0.5rem 0; }
-        .section-card p { margin-bottom: 1rem; color: #334155; font-size: 1rem; }
+        .section-card p { margin-bottom: 1rem; color: #334155; font-size: 1.02rem; }
         .section-card ul, .section-card ol { margin-left: 1.5rem; margin-bottom: 1rem; color: #334155; }
-        .section-card li { margin-bottom: 0.45rem; }
+        .section-card li { margin-bottom: 0.55rem; font-size: 1rem; }
         .info-box {
             background: #f0fdf4; border-left: 4px solid var(--success); padding: 1rem 1.25rem;
-            border-radius: 6px; margin: 1.25rem 0; font-size: 0.95rem; color: #14532d;
+            border-radius: 6px; margin: 1.25rem 0; font-size: 0.98rem; color: #14532d;
         }
+        .info-box.story { background: #eff6ff; border-left-color: var(--accent); color: #1e3a8a; }
+        .info-box.alert { background: #fffbeb; border-left-color: var(--warning); color: #78350f; }
         .terminal-box {
             position: relative; background: var(--terminal-bg); border-radius: 8px;
             border: 1px solid #1e293b; margin: 1.25rem 0; overflow: hidden;
@@ -76,10 +84,12 @@
         th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
         tr:nth-child(even) td { background: #f8fafc; }
         .takeaway-card {
-            background: #f0fdf4; border: 1px solid #bbf7d0;
+            background: #eff6ff; border: 1px solid var(--accent-border);
             border-radius: 12px; padding: 1.5rem; margin-top: 2rem;
         }
-        .takeaway-card h3 { color: #16a34a; font-size: 1.15rem; margin-bottom: 0.75rem; }
+        .takeaway-card.lab { background: #f0fdf4; border-color: #bbf7d0; }
+        .takeaway-card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 0.75rem; }
+        .takeaway-card.lab h3 { color: #16a34a; }
         @media (max-width: 768px) {
             body { padding: 0.75rem 0.5rem; font-size: 14px; }
             .container { width: 100%; }
@@ -96,166 +106,91 @@
     <div class="container">
         <div class="nav-bar">
             <a href="index.html" class="nav-back">← Back to Tracker</a>
-            <span class="project-badge">Module 01 • Hands-on Lab</span>
+            <span class="topic-badge">Module 01: Hardware Fundamentals</span>
         </div>
+        <header class="guide-header lab">
+      <span class="project-badge">Module 01 • Hands-on Capstone Lab</span>
+      <h1>হাতে-কলমে প্র্যাকটিক্যাল ল্যাব: এন্টারপ্রাইজ সার্ভার অ্যাসেম্বলি ও রেইড ১০ সেটআপ</h1>
+      <div class="meta">
+          <span>⏱️ ল্যাব সময়: ৪৫ মিনিট</span>
+          <span>🎯 লক্ষ্য: একটি সম্পূর্ণ এন্টারপ্রাইজ ডাটাবেজ সার্ভার পার্টস চেনা থেকে শুরু করে কনফিগার করা</span>
+      </div>
+  </header>
 
-        <header class="guide-header">
-            <span class="project-badge">Enterprise Lab Walkthrough</span>
-            <h1>Enterprise 2U Server Assembly, Hardware RAID 10 & iDRAC Setup</h1>
-            <div class="meta">
-                <span>⏱️ Lab Time: 45 mins</span>
-                <span>🎯 Target: Deploying Production Database Server Infrastructure</span>
-            </div>
-        </header>
+  <div class="section-card">
+      <h2>📋 ১. ল্যাবের উদ্দেশ্য ও প্রয়োজনীয় হার্ডওয়্যার তালিকা (BOM)</h2>
+      <p>একটি ব্যাংকের প্রধান ডাটাবেজের জন্য আমরা একটি <strong>Dell PowerEdge 2U Rackmount Server</strong> ধাপে ধাপে তৈরি ও কনফিগার করব:</p>
+      <table>
+          <thead>
+              <tr>
+                  <th>হার্ডওয়্যার</th>
+                  <th>স্পেসিফিকেশন</th>
+                  <th>পরিমাণ</th>
+                  <th>কাজের উদ্দেশ্য</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr><td><strong>সার্ভার চ্যাসিস</strong></td><td>Dell PowerEdge R750 (2U Rack)</td><td>১টি</td><td>মূল কাঠামো ও ব্যাকপ্লেন</td></tr>
+              <tr><td><strong>প্রসেসর (CPU)</strong></td><td>Intel Xeon Gold (28 Cores / 56 Threads)</td><td>২টি</td><td>মোট ১১২টি লজিক্যাল থ্রেড</td></tr>
+              <tr><td><strong>র‍্যাম (RAM)</strong></td><td>32GB DDR4 ECC Registered RDIMM</td><td>৮টি</td><td>মোট ২৫৬ GB মেমোরি</td></tr>
+              <tr><td><strong>স্টোরেজ ড্রাইভ</strong></td><td>1.92TB Enterprise SAS 12Gbps SSD</td><td>৫টি</td><td>৪টি RAID 10 এ + ১টি Hot Spare</td></tr>
+              <tr><td><strong>রেইড কন্ট্রোলার</strong></td><td>Dell PERC H755 with FBWC Battery Cache</td><td>১টি</td><td>হার্ডওয়্যার ক্যাশ ও প্যারিটি প্রটেকশন</td></tr>
+              <tr><td><strong>পাওয়ার সাপ্লাই</strong></td><td>1400W Titanium Hot-Plug Redundant PSU</td><td>২টি</td><td>1+1 ব্যাকআপ পাওয়ার</td></tr>
+          </tbody>
+      </table>
+  </div>
 
-        <!-- SECTION 1 -->
-        <div class="section-card">
-            <h2>📋 ১. ল্যাব সিনারিও ও বিল অব মেটেরিয়ালস (Bill of Materials - BOM)</h2>
-            <p><strong>সিনারিও:</strong> আপনি একটি শীর্ষস্থানীয় কর্পোরেট ব্যাংকের কোর ডাটাবেজ এবং অ্যাক্টিভ ডিরেক্টরি হোস্টিংয়ের জন্য একটি হাই-পারফরম্যান্স 2U ডুয়াল-সকেট এন্টারপ্রাইজ সার্ভার ফিজিক্যালি অ্যাসেম্বল এবং কনফিগার করবেন।</p>
-            
-            <h3>হার্ডওয়্যার স্পেসিফিকেশন শিট:</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>উপাদান (Component)</th>
-                        <th>মডেল ও স্পেসিফিকেশন</th>
-                        <th>পরিমাণ (Qty)</th>
-                        <th>ভূমিকা (Role)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td><strong>Chassis</strong></td><td>Dell PowerEdge R750 2U Rackmount</td><td>1 unit</td><td>সেন্ট্রাল সার্ভার চ্যাসিস ও ব্যাকপ্লেন</td></tr>
-                    <tr><td><strong>Processors</strong></td><td>Intel Xeon Gold 6330 (28C / 56T, 2.0 GHz)</td><td>2 units</td><td>মোট ৫৬ ফিজিক্যাল কোর / ১১২ vCPU</td></tr>
-                    <tr><td><strong>System Memory</strong></td><td>32GB DDR4-3200MHz ECC RDIMM</td><td>8 sticks</td><td>মোট ২৫৬ GB (অক্টা-চ্যানেল কনফিগ)</td></tr>
-                    <tr><td><strong>RAID Controller</strong></td><td>Dell PERC H755 with 8GB NV Cache (FBWC)</td><td>1 card</td><td>হার্ডওয়্যার প্যারিটি ও ক্যাশ প্রোটেকশন</td></tr>
-                    <tr><td><strong>Storage Drives</strong></td><td>1.92TB Enterprise SAS 12Gbps SSDs</td><td>5 drives</td><td>৪টি ড্রাইভ RAID 10 এ + ১টি Dedicated Hot Spare</td></tr>
-                    <tr><td><strong>Power Supplies</strong></td><td>1400W Titanium Hot-Plug Redundant PSUs</td><td>2 units</td><td>1+1 রিডান্ডেন্ট পাওয়ার প্রোটেকশন</td></tr>
-                    <tr><td><strong>Remote Management</strong></td><td>iDRAC9 Enterprise with Dedicated 1GbE Port</td><td>1 port</td><td>২৪/৭ আউট-অব-ব্যান্ড রিমোট KVM কন্ট্রোল</td></tr>
-                </tbody>
-            </table>
-        </div>
+  <div class="section-card">
+      <h2>🔧 ২. ফিজিক্যাল অ্যাসেম্বলি ধাপসমূহ (Step-by-Step)</h2>
+      <ol>
+          <li><strong>সেফটি ফার্স্ট:</strong> অ্যান্টি-স্ট্যাটিক রিস্ট ব্যান্ড হাতে পরে গ্রাউন্ডে ক্ল্যাম্প করুন যাতে শরীরের ইলেকট্রিক চার্জে চিপ নষ্ট না হয়।</li>
+          <li><strong>সিপিইউ ইনস্টল:</strong> সকেটের ট্রায়াঙ্গেল মার্কের সাথে প্রসেসরের কোনা মিলিয়ে সাবধানে বসিয়ে লিভার লক করুন। থার্মাল পেস্ট দিয়ে কপার হিটসিঙ্ক স্ক্রু দিয়ে টাইট করুন।</li>
+          <li><strong>র‍্যাম সাজানো:</strong> মাদারবোর্ডের নির্দেশিকা মেনে প্রসেসর ১-এর জন্য সাদা রঙের স্লটগুলোতে (A1-A4) এবং প্রসেসর ২-এর জন্য (B1-B4) এ র‍্যাম লক করুন যাতে ফুল ৮-চ্যানেল ব্যান্ডউইথ পায়।</li>
+          <li><strong>ড্রাইভ লাগানো:</strong> সামনে ড্রাইভ বে-র স্লট ০ থেকে ৪ পর্যন্ত ৫টি ড্রাইভ পুশ করে লিভার ক্লিক শব্দ হওয়া পর্যন্ত লক করুন।</li>
+      </ol>
+  </div>
 
-        <!-- SECTION 2 -->
-        <div class="section-card">
-            <h2>🔧 ২. ফিজিক্যাল অ্যাসেম্বলি ও সেফটি প্রোটোকল</h2>
-            <ol>
-                <li><strong>ইলেক্ট্রোস্ট্যাটিক ডিসচার্জ (ESD) প্রটেকশন:</strong> সার্ভার চ্যাসিস খোলার আগে অ্যান্টি-স্ট্যাটিক রিস্ট স্ট্র্যাপ (Anti-static Wrist Strap) পরিধান করে গ্রাউন্ডেড পয়েন্টে ক্ল্যাম্প করতে হবে।</li>
-                <li><strong>ডুয়াল সকেট সিপিইউ ইনস্টলেশন:</strong>
-                    <ul>
-                        <li>সকেট লিভার খুলে প্রসেসর ক্যারিয়ার ফ্রেমের পিন ১ ট্রায়াঙ্গেল মার্কের সাথে সকেটের ত্রিভুজ চিহ্নিত কোণা মিলিয়ে নিখুঁতভাবে বসাতে হবে।</li>
-                        <li>Torque Screwdriver ব্যবহার করে নির্দিষ্ট টর্ক সিকোয়েন্সে (১ -> ২ -> ৩ -> ৪) হিটসিঙ্ক স্ক্রু টাইট করতে হবে।</li>
-                    </ul>
-                </li>
-                <li><strong>র‍্যাম পপুলেশন রুলস:</strong>
-                    <ul>
-                        <li>মাদারবোর্ডের মেমোরি চ্যানেল গাইড অনুযায়ী প্রতিটি প্রসেসরের জন্য প্রথম ৪টি স্লট (A1, A2, A3, A4 এবং B1, B2, B3, B4) এ র‍্যাম বসাতে হবে যাতে ৮টি চ্যানেলই ব্যালেন্সড থাকে।</li>
-                    </ul>
-                </li>
-                <li><strong>হট-প্লাগ ড্রাইভ ক্যাডি ইনসার্শন:</strong> ড্রাইভগুলো ফ্রন্ট বেতে স্লট ০ থেকে স্লট ৪ পর্যন্ত পুশ করে লিভার ক্লিক শব্দ হওয়া পর্যন্ত লক করতে হবে।</li>
-            </ol>
-        </div>
+  <div class="section-card">
+      <h2>💾 ৩. Dell PERC কন্ট্রোলারে RAID 10 তৈরি করার নিয়ম</h2>
+      <ol>
+          <li>সার্ভার অন করে <strong>F2 (System Setup)</strong> চেপে <code>Device Settings</code> -> <code>PERC H755 Configuration</code> এ যান।</li>
+          <li>ক্লিক করুন: <strong>Create Virtual Disk</strong>।</li>
+          <li>RAID Level সিলেক্ট করুন: <strong>RAID 10</strong>।</li>
+          <li>স্লট ০, ১, ২, এবং ৩-এর ৪টি ড্রাইভ সিলেক্ট করুন (মোট ৩.৮৪ টিবি হাই-স্পিড ও রিডান্ডেন্ট ড্রাইভ তৈরি হবে)।</li>
+          <li>ক্লিক করুন <strong>Create Virtual Disk</strong> এবং <strong>Fast Initialization</strong> শেষ করুন।</li>
+          <li>অবশিষ্ট স্লট ৪-এর ড্রাইভটিকে <strong>Assign Dedicated Hot Spare</strong> হিসেবে সেট করুন (যাতে যেকোনো ড্রাইভ নষ্ট হলে এটি অটো রিকভারি শুরু করে)।</li>
+      </ol>
+  </div>
 
-        <!-- SECTION 3 -->
-        <div class="section-card">
-            <h2>💾 ৩. Dell PERC H755 কন্ট্রোলারে RAID 10 কনফিগারেশন</h2>
-            <p>সার্ভার পাওয়ার অন করে POST স্ক্রিন আসার পর <strong>F2 (System Setup)</strong> অথবা <strong>Ctrl + R</strong> চেপে RAID কনফিগারেশন ইউটিলিটিতে প্রবেশ করতে হবে:</p>
+  <div class="section-card">
+      <h2>🌐 ৪. iDRAC9 রিমোট ম্যানেজমেন্ট আইপি সেট করা</h2>
+      <ol>
+          <li>সার্ভার বুটের সময় <code>iDRAC Settings</code> -> <code>Network</code> এ যান।</li>
+          <li>NIC Selection নির্বাচন করুন: <strong>Dedicated</strong> (পেছনের স্পেশাল রিমোট পোর্ট)।</li>
+          <li>স্ট্যাটিক আইপি দিন: <code>192.168.10.150</code>, সাবনেট মাস্ক: <code>255.255.255.0</code>, গেটওয়ে: <code>192.168.10.1</code>।</li>
+          <li>ডিফল্ট <code>root</code> ইউজারের জন্য একটি স্ট্রং পাসওয়ার্ড সেট করে সেভ করুন।</li>
+      </ol>
+      <div class="terminal-box">
+          <div class="terminal-header">
+              <span>Admin PC - টেস্ট করুন রিমোট কানেক্টিভিটি</span>
+              <button class="copy-btn" onclick="copyText(this, 'ping 192.168.10.150')">📋 Copy Command</button>
+          </div>
+          <pre>ping 192.168.10.150
+# ব্রাউজারে ওপেন করুন: https://192.168.10.150
+# Virtual Console ওপেন করে ঘরে বসেই উইন্ডোজ বা লিনাক্স ওএস ইনস্টল করুন!</pre>
+      </div>
+  </div>
 
-            <ol>
-                <li>যান: <code>Device Settings</code> -> <code>Dell PERC H755 Configuration Utility</code> -> <code>Configuration Management</code>।</li>
-                <li>ক্লিক করুন: <strong>Create Virtual Disk</strong>।</li>
-                <li>সিলেক্ট করুন RAID Level: <strong>RAID 10</strong>।</li>
-                <li>সিলেক্ট করুন ফিজিক্যাল ডিস্ক: <code>Slot 0</code>, <code>Slot 1</code>, <code>Slot 2</code>, এবং <code>Slot 3</code> (মোট ৪টি 1.92TB SAS SSD)।
-                    <ul>
-                        <li><strong>মোট ক্ষমতা:</strong> <code>(4 / 2) × 1.92 TB ≈ 3.84 TB Usable High-Speed Storage</code>।</li>
-                    </ul>
-                </li>
-                <li>Stripe Element Size: ডাটাবেজ ওয়ার্কলোডের জন্য <strong>64 KB</strong> অথবা <strong>128 KB</strong> নির্বাচন করুন।</li>
-                <li>Read/Write Policy: <code>Read Ahead</code> এবং <code>Write Back (with BBU protection)</code> এনাবল করুন।</li>
-                <li>ক্লিক করুন <strong>Create Virtual Disk</strong> এবং <strong>Fast Initialization</strong> রান করুন।</li>
-                <li><strong>Dedicated Hot Spare অ্যাসাইন করা:</strong> <code>Physical Disk Management</code> এ গিয়ে অবশিষ্ট <code>Slot 4</code> ড্রাইভটিকে নির্বাচন করে <code>Assign Dedicated Hot Spare for Virtual Disk 0</code> সিলেক্ট করুন।</li>
-            </ol>
-
-            <div class="info-box">
-                <strong>ফলাফল:</strong> এখন আপনার সার্ভারে ৩.৮৪ টেরাবাইট আল্ট্রা-ফাস্ট ও রিডান্ডেন্ট স্টোরেজ প্রস্তুত। স্লট ০-৩ এর যেকোনো ড্রাইভ যদি ক্র্যাশ করে, স্লট ৪-এর ড্রাইভটি লাইভ অবস্থাতেই অটো-রিবিল্ড শুরু করে দেবে!
-            </div>
-        </div>
-
-        <!-- SECTION 4 -->
-        <div class="section-card">
-            <h2>🔒 ৪. BIOS / UEFI অপ্টিমাইজেশন ও সিকিউরিটি সেটআপ</h2>
-            <p><code>System BIOS Settings</code> এ গিয়ে নিচের গুরুত্বপূর্ণ ফিচারগুলো কনফিগার করুন:</p>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>সেটিং মেনু</th>
-                        <th>প্যারামিটার</th>
-                        <th>কনফিগারেশন ভ্যালু</th>
-                        <th>উদ্দেশ্য</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td><strong>Boot Settings</strong></td><td>Boot Mode</td><td><strong>UEFI</strong></td><td>GPT ডিস্ক ও সিকিউর বুট সাপোর্ট</td></tr>
-                    <tr><td><strong>Processor Settings</strong></td><td>Virtualization Technology</td><td><strong>Enabled</strong></td><td>Hyper-V / VMware ESXi ভার্চুয়ালাইজেশন</td></tr>
-                    <tr><td><strong>Processor Settings</strong></td><td>Logical Processor (Hyper-Threading)</td><td><strong>Enabled</strong></td><td>১১২টি লজিক্যাল থ্রেড অ্যাক্টিভেশন</td></tr>
-                    <tr><td><strong>System Security</strong></td><td>TPM Security</td><td><strong>On</strong> (TPM 2.0 Active)</td><td>বিটলকার ড্রাইভ এনক্রিপশন সাপোর্ট</td></tr>
-                    <tr><td><strong>System Security</strong></td><td>Secure Boot</td><td><strong>Enabled</strong></td><td>বুটকিট ও আনসাইনড ড্রাইভার ব্লক</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- SECTION 5 -->
-        <div class="section-card">
-            <h2>🌐 ৫. Dell iDRAC9 আউট-অব-ব্যান্ড রিমোট আইপি কনফিগারেশন</h2>
-            <p>সার্ভার চালুর সময় <strong>F10 (Lifecycle Controller)</strong> অথবা <code>iDRAC Settings</code> এ প্রবেশ করুন:</p>
-
-            <ol>
-                <li>যান: <code>Network</code> সেকশনে।</li>
-                <li>NIC Selection: <strong>Dedicated</strong> (মাদারবোর্ডের পেছনের স্পেশাল ওওবি পোর্ট)।</li>
-                <li>IPv4 Settings:
-                    <ul>
-                        <li><strong>Enable IPv4:</strong> Enabled</li>
-                        <li><strong>IP Configuration:</strong> Static</li>
-                        <li><strong>Static IP Address:</strong> <code>192.168.10.150</code></li>
-                        <li><strong>Static Subnet Mask:</strong> <code>255.255.255.0</code></li>
-                        <li><strong>Static Default Gateway:</strong> <code>192.168.10.1</code></li>
-                    </ul>
-                </li>
-                <li>User Configuration: ডিফল্ট অ্যাডমিন ইউজার <code>root</code> এর জন্য একটি জটিল সিকিউর পাসওয়ার্ড সেট করে সেভ করুন।</li>
-            </ol>
-
-            <h3>ল্যাব টেস্টিং ও ভেরিফিকেশন (Admin PC থেকে):</h3>
-            <p>আপনার ল্যাপটপ বা ম্যানেজমেন্ট ওয়ার্কস্টেশনকে সার্ভারের iDRAC পোর্টের একই সাবনেটে যুক্ত করে ব্রাউজার খুলুন:</p>
-
-            <div class="terminal-box">
-                <div class="terminal-header">
-                    <span>Admin Workstation - Test iDRAC Connectivity</span>
-                    <button class="copy-btn" onclick="copyText(this, 'ping 192.168.10.150
-curl -k https://192.168.10.150')">📋 Copy Command</button>
-                </div>
-                <pre># Test network reachability to remote server controller
-ping 192.168.10.150
-
-# Access remote GUI via browser:
-# URL: https://192.168.10.150
-# User: root | Password: <Your_Secure_Password></pre>
-            </div>
-
-            <p>ব্রাউজার দিয়ে লগইন করে <strong>Virtual Console (HTML5)</strong> ওপেন করুন এবং <strong>Virtual Media</strong> অপশন ব্যবহার করে উইন্ডোজ সার্ভার ২০১৯ বা রেডহ্যাট এন্টারপ্রাইজ লিনাক্সের আইএসও (ISO) মাউন্ট করে রিমোট ইনস্টলেশন শুরু করুন!</p>
-        </div>
-
-        <div class="takeaway-card">
-            <h3>🎯 ল্যাব কমপ্লিশন চেকপয়েন্ট</h3>
-            <ul>
-                <li>✅ ডুয়াল সকেট ইনটেল জিয়ন সিপিইউ এবং অক্টা-চ্যানেল ২৫৬ জিবি ইপিসি র‍্যাম সফলভাবে ইন্সটল ও ডিটেক্টেড।</li>
-                <li>✅ ৪টি এন্টারপ্রাইজ SAS ড্রাইভে ৩.৮৪ টিবি ফল্ট-টলারেন্ট RAID 10 ভার্চুয়াল ডিস্ক তৈরি সম্পন্ন।</li>
-                <li>✅ অতিরিক্ত ১টি ড্রাইভ ডেডিকেটেড হট-স্পেয়ার হিসেবে এসাইন করা হয়েছে।</li>
-                <li>✅ UEFI, Intel VT-x, Secure Boot ও TPM 2.0 এনাবল করা হয়েছে।</li>
-                <li>✅ iDRAC9 স্ট্যাটিক আইপিতে (192.168.10.150) ব্রাউজার দিয়ে রিমোটলি কানেক্ট হওয়া সম্ভব হচ্ছে।</li>
-            </ul>
-        </div>
+  <div class="takeaway-card lab">
+      <h3>🎯 অভিনন্দন! ল্যাব সাকসেসফুলি সম্পন্ন</h3>
+      <ul>
+          <li>✅ ডুয়াল সিপিইউ ও ২৫৬ জিবি ইপিসি র‍্যাম সঠিকভাবে ডিটেক্টেড।</li>
+          <li>✅ ৩.৮৪ টিবি আল্ট্রা-ফাস্ট ও ফল্ট-টলারেন্ট RAID 10 ভার্চুয়াল ড্রাইভ প্রস্তুত।</li>
+          <li>✅ ১টি ড্রাইভ স্বয়ংক্রিয় ব্যাকআপের জন্য হট স্পেয়ার হিসেবে রেডি।</li>
+          <li>✅ iDRAC9 এর মাধ্যমে ঘরে বসে ব্রাউজার দিয়েই সম্পূর্ণ সার্ভার নিয়ন্ত্রণ সম্ভব।</li>
+      </ul>
+  </div>
     </div>
-
     <script>
         function copyText(button, text) {
             navigator.clipboard.writeText(text).then(() => {

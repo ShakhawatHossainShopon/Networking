@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <base href="/" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02. Motherboard Anatomy: Sockets, Slots & Form Factors | Module 01</title>
+    <style>
+        :root {
+            --primary: #0f172a; --accent: #2563eb; --accent-light: #eff6ff;
+            --accent-border: #bfdbfe; --text-main: #0f172a; --text-muted: #64748b;
+            --bg-page: #f8fafc; --bg-card: #ffffff; --border: #e2e8f0;
+            --code-bg: #1e293b; --terminal-bg: #090d16; --success: #10b981; --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page); color: var(--text-main); line-height: 1.7; padding: 1.5rem 1rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .nav-bar { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-back {
+            display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent);
+            text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 0.85rem;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+        }
+        .topic-badge {
+            display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--accent);
+            background: var(--accent-light); border: 1px solid var(--accent-border);
+            padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase;
+        }
+        header.guide-header {
+            background: var(--bg-card); border: 1px solid var(--border); border-left: 5px solid var(--accent);
+            border-radius: 12px; padding: 1.75rem; margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+        }
+        header.guide-header h1 { font-size: 1.65rem; color: var(--primary); margin: 0.65rem 0 0.5rem 0; line-height: 1.35; }
+        header.guide-header .meta { font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 1.25rem; flex-wrap: wrap; }
+        .section-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.75rem; margin-bottom: 1.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+        .section-card h2 {
+            font-size: 1.3rem; color: var(--primary); margin-bottom: 1rem; padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-light); display: flex; align-items: center; gap: 0.5rem;
+        }
+        .section-card h3 { font-size: 1.1rem; color: #1e293b; margin: 1.25rem 0 0.5rem 0; }
+        .section-card p { margin-bottom: 1rem; color: #334155; font-size: 1.02rem; }
+        .section-card ul, .section-card ol { margin-left: 1.5rem; margin-bottom: 1rem; color: #334155; }
+        .section-card li { margin-bottom: 0.55rem; font-size: 1rem; }
+        .info-box {
+            background: #f0fdf4; border-left: 4px solid var(--success); padding: 1rem 1.25rem;
+            border-radius: 6px; margin: 1.25rem 0; font-size: 0.98rem; color: #14532d;
+        }
+        .info-box.story {
+            background: #eff6ff; border-left-color: var(--accent); color: #1e3a8a;
+        }
+        .info-box.alert { background: #fffbeb; border-left-color: var(--warning); color: #78350f; }
+        .terminal-box {
+            position: relative; background: var(--terminal-bg); border-radius: 8px;
+            border: 1px solid #1e293b; margin: 1.25rem 0; overflow: hidden;
+        }
+        .terminal-header {
+            background: #111827; padding: 0.45rem 1rem; display: flex;
+            justify-content: space-between; align-items: center; font-size: 0.78rem;
+            color: #6ee7b7; border-bottom: 1px solid #1e293b; font-family: monospace;
+        }
+        .copy-btn {
+            background: #334155; color: #f8fafc; border: none; padding: 0.25rem 0.65rem;
+            border-radius: 4px; font-size: 0.75rem; cursor: pointer; font-weight: 500;
+            display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;
+        }
+        .copy-btn:hover { background: #475569; }
+        pre {
+            padding: 1.25rem; overflow-x: auto; color: #f8fafc;
+            font-family: "Consolas", "Courier New", Courier, monospace; font-size: 0.9rem; line-height: 1.55;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.92rem; }
+        th, td { padding: 0.65rem 0.85rem; text-align: left; border: 1px solid var(--border); }
+        th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+        tr:nth-child(even) td { background: #f8fafc; }
+        .takeaway-card {
+            background: #eff6ff; border: 1px solid var(--accent-border);
+            border-radius: 12px; padding: 1.5rem; margin-top: 2rem;
+        }
+        .takeaway-card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 0.75rem; }
+        @media (max-width: 768px) {
+            body { padding: 0.75rem 0.5rem; font-size: 14px; }
+            .container { width: 100%; }
+            header.guide-header { padding: 1.25rem 1rem; }
+            header.guide-header h1 { font-size: 1.3rem; }
+            .section-card { padding: 1.15rem 0.85rem; }
+            .section-card h2 { font-size: 1.15rem; }
+            pre { font-size: 0.82rem; padding: 0.85rem; }
+            table { display: block; overflow-x: auto; white-space: nowrap; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <a href="index.html" class="nav-back">← Back to Tracker</a>
+            <span class="topic-badge">Module 01: Hardware Fundamentals</span>
+        </div>
+        <header class="guide-header">
+      <span class="topic-badge">Topic 02 • Absolute Beginner Level</span>
+      <h1>02. মাদারবোর্ড পরিচিতি: সকেট, স্লট ও সাইজের পার্থক্য</h1>
+      <div class="meta">
+          <span>⏱️ পড়ার সময়: ১৮ মিনিট</span>
+          <span>🎯 উদ্দেশ্য: মাদারবোর্ডের বিভিন্ন স্লট, সকেট চেনা এবং আকার অনুযায়ী তাদের ব্যবহার বোঝা</span>
+      </div>
+  </header>
+
+  <div class="section-card">
+      <h2>🛣️ ১. মাদারবোর্ড আসলে কী? (The Grand City Highway)</h2>
+      <p>মাদারবোর্ডকে আপনি কল্পনা করতে পারেন একটি বিশাল পরিকল্পিত শহরের মতো। এই শহরের বাড়িগুলো হলো সিপিইউ, র‍্যাম, গ্রাফিক্স কার্ড আর স্টোরেজ। আর মাদারবোর্ডের তলায় তামার যে সূক্ষ্ম রেখাগুলো (Traces) দেখা যায়, সেগুলো হলো হাই-স্পিড এক্সপ্রেসওয়ে বা সড়ক। এই সড়ক দিয়ে ডেটা ইলেকট্রনিক সিগন্যাল আকারে সেকেন্ডে কোটি কোটি বার যাতায়াত করে।</p>
+  </div>
+
+  <div class="section-card">
+      <h2>🔍 ২. মাদারবোর্ডের বিভিন্ন গুরুত্বপূর্ণ অংশ চেনার উপায়</h2>
+      <table>
+          <thead>
+              <tr>
+                  <th>অংশের নাম</th>
+                  <th>দেখতে কেমন?</th>
+                  <th>এখানে কী লাগানো হয়?</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td><strong>CPU Socket</strong></td>
+                  <td>বোর্ডের ওপরের দিকে চারকোনা বড় একটি ধাতব ফ্রেমযুক্ত অংশ যার পাশে লিভার থাকে।</td>
+                  <td>এখানে প্রসেসর (CPU) সাবধানে বসানো হয়।</td>
+              </tr>
+              <tr>
+                  <td><strong>RAM Slots (DIMM)</strong></td>
+                  <td>সিপিইউ সকেটের ডানপাশে ২ বা ৪টি লম্বা সরু প্লাস্টিকের স্লট, দুপাশে সাদা ক্লিপ থাকে।</td>
+                  <td>র‍্যাম স্টিক খাড়াভাবে চেপে বসিয়ে লক করা হয়।</td>
+              </tr>
+              <tr>
+                  <td><strong>PCIe x16 Slot</strong></td>
+                  <td>বোর্ডের নিচের অংশে সবচেয়ে লম্বা হরিজন্টাল স্লট।</td>
+                  <td>ভারী গ্রাফিক্স কার্ড (GPU) বা হাই-স্পিড নেটওয়ার্ক কার্ড (NIC)।</td>
+              </tr>
+              <tr>
+                  <td><strong>M.2 Slot</strong></td>
+                  <td>বোর্ডের গায়ের সাথে শোয়ানো ছোট পাতলা স্লট, এক মাথায় স্ক্রু আটকানোর জায়গা থাকে।</td>
+                  <td>আধুনিক দ্রুতগতির আঙুলের মতো দেখতে NVMe SSD।</td>
+              </tr>
+              <tr>
+                  <td><strong>SATA Ports</strong></td>
+                  <td>বোর্ডের ডান কোনায় ছোট চারকোনা 'L' আকৃতির প্লাস্টিক পোর্ট।</td>
+                  <td>ক্যাবলের সাহায্যে ট্র্যাডিশনাল হার্ডডিস্ক বা সাটা এসএসডি সংযোগ করা হয়।</td>
+              </tr>
+              <tr>
+                  <td><strong>Back I/O Panel</strong></td>
+                  <td>কেসিংয়ের পেছনের দিকে থাকা ইউএসবি, ল্যান (Ethernet), অডিও এবং এইচডিএমআই পোর্টগুলো।</td>
+                  <td>মাউস, কীবোর্ড, মনিটর এবং ইন্টারনেটের ল্যান তার প্লাগ করার জন্য।</td>
+              </tr>
+          </tbody>
+      </table>
+  </div>
+
+  <div class="section-card">
+      <h2>📏 ৩. মাদারবোর্ডের সাইজ বা ফর্ম ফ্যাক্টর (Form Factors)</h2>
+      <p>সব মাদারবোর্ডের সাইজ এক হয় না। আপনার কেসিং বা অফিসের প্রয়োজন অনুযায়ী সাইজ ঠিক করা হয়:</p>
+      <ul>
+          <li><strong>ATX (Standard Size):</strong> সবচেয়ে কমন বড় সাইজ (১২ × ৯.৬ ইঞ্চি)। এতে অনেকগুলো স্লট থাকে, ফিউচার আপগ্রেডের জন্য সেরা।</li>
+          <li><strong>Micro-ATX (mATX):</strong> মাঝারি সাইজ (৯.৬ × ৯.৬ ইঞ্চি)। সাধারণ অফিস ও বাজেট পিসির জন্য সবচেয়ে বেশি জনপ্রিয়।</li>
+          <li><strong>Mini-ITX:</strong> খুবই ছোট সাইজ (৬.৭ × ৬.৭ ইঞ্চি)। ছোট পোর্টেবল পিসি বা হোম ফায়ারওয়াল বক্সের জন্য ব্যবহৃত হয়।</li>
+          <li><strong>Rackmount Server Board:</strong> এন্টারপ্রাইজ সার্ভার (Dell/HP)-এর মাদারবোর্ড অনেক লম্বাটে হয় এবং তাতে ২টি সিপিইউ এবং ১৬ থেকে ৩২টি র‍্যাম স্লট থাকে!</li>
+      </ul>
+  </div>
+
+  <div class="section-card">
+      <h2>🛠️ ৪. প্র্যাকটিক্যাল কমান্ড: মাদারবোর্ডের মডেল ও ম্যানুফ্যাকচারার চেক করা</h2>
+      <div class="terminal-box">
+          <div class="terminal-header">
+              <span>Windows PowerShell - মাদারবোর্ড মডেল বের করা</span>
+              <button class="copy-btn" onclick="copyText(this, 'Get-CimInstance Win32_BaseBoard | Select-Object Manufacturer, Product, SerialNumber')">📋 Copy Command</button>
+          </div>
+          <pre>Get-CimInstance Win32_BaseBoard | Select-Object Manufacturer, Product, SerialNumber</pre>
+      </div>
+  </div>
+
+  <div class="takeaway-card">
+      <h3>📱 Mobile Quick Takeaways (এক নজরে মনে রাখুন)</h3>
+      <ul>
+          <li><strong>CPU Socket:</strong> প্রসেসর বসানোর প্রধান ঘর (লিভার দিয়ে সাবধানে লক করতে হয়)।</li>
+          <li><strong>DIMM Slots:</strong> র‍্যাম বসানোর লম্বা স্লট (দুপাশের ক্লিপ খুলে চাপ দিলে অটো লক হয়)।</li>
+          <li><strong>PCIe Slots:</strong> অতিরিক্ত গ্রাফিক্স কার্ড বা নেটওয়ার্ক কার্ড লাগানোর এক্সপানশন স্লট।</li>
+          <li><strong>ATX বনাম mATX:</strong> বড় স্ট্যান্ডার্ড সাইজ বনাম বাজেট মাঝারি সাইজ।</li>
+      </ul>
+  </div>
+    </div>
+    <script>
+        function copyText(button, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = button.innerHTML;
+                button.innerHTML = '✅ Copied!';
+                button.style.backgroundColor = '#10b981';
+                setTimeout(() => {
+                    button.innerHTML = orig;
+                    button.style.backgroundColor = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

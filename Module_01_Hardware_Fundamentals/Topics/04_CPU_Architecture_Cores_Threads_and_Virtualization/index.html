@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <base href="/" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04. CPU Architecture: Cores, Threads & Virtualization | Module 01</title>
+    <style>
+        :root {
+            --primary: #0f172a; --accent: #2563eb; --accent-light: #eff6ff;
+            --accent-border: #bfdbfe; --text-main: #0f172a; --text-muted: #64748b;
+            --bg-page: #f8fafc; --bg-card: #ffffff; --border: #e2e8f0;
+            --code-bg: #1e293b; --terminal-bg: #090d16; --success: #10b981; --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page); color: var(--text-main); line-height: 1.7; padding: 1.5rem 1rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .nav-bar { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-back {
+            display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent);
+            text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 0.85rem;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+        }
+        .topic-badge {
+            display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--accent);
+            background: var(--accent-light); border: 1px solid var(--accent-border);
+            padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase;
+        }
+        header.guide-header {
+            background: var(--bg-card); border: 1px solid var(--border); border-left: 5px solid var(--accent);
+            border-radius: 12px; padding: 1.75rem; margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+        }
+        header.guide-header h1 { font-size: 1.65rem; color: var(--primary); margin: 0.65rem 0 0.5rem 0; line-height: 1.35; }
+        header.guide-header .meta { font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 1.25rem; flex-wrap: wrap; }
+        .section-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.75rem; margin-bottom: 1.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+        .section-card h2 {
+            font-size: 1.3rem; color: var(--primary); margin-bottom: 1rem; padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-light); display: flex; align-items: center; gap: 0.5rem;
+        }
+        .section-card h3 { font-size: 1.1rem; color: #1e293b; margin: 1.25rem 0 0.5rem 0; }
+        .section-card p { margin-bottom: 1rem; color: #334155; font-size: 1.02rem; }
+        .section-card ul, .section-card ol { margin-left: 1.5rem; margin-bottom: 1rem; color: #334155; }
+        .section-card li { margin-bottom: 0.55rem; font-size: 1rem; }
+        .info-box {
+            background: #f0fdf4; border-left: 4px solid var(--success); padding: 1rem 1.25rem;
+            border-radius: 6px; margin: 1.25rem 0; font-size: 0.98rem; color: #14532d;
+        }
+        .info-box.story {
+            background: #eff6ff; border-left-color: var(--accent); color: #1e3a8a;
+        }
+        .info-box.alert { background: #fffbeb; border-left-color: var(--warning); color: #78350f; }
+        .terminal-box {
+            position: relative; background: var(--terminal-bg); border-radius: 8px;
+            border: 1px solid #1e293b; margin: 1.25rem 0; overflow: hidden;
+        }
+        .terminal-header {
+            background: #111827; padding: 0.45rem 1rem; display: flex;
+            justify-content: space-between; align-items: center; font-size: 0.78rem;
+            color: #6ee7b7; border-bottom: 1px solid #1e293b; font-family: monospace;
+        }
+        .copy-btn {
+            background: #334155; color: #f8fafc; border: none; padding: 0.25rem 0.65rem;
+            border-radius: 4px; font-size: 0.75rem; cursor: pointer; font-weight: 500;
+            display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;
+        }
+        .copy-btn:hover { background: #475569; }
+        pre {
+            padding: 1.25rem; overflow-x: auto; color: #f8fafc;
+            font-family: "Consolas", "Courier New", Courier, monospace; font-size: 0.9rem; line-height: 1.55;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.92rem; }
+        th, td { padding: 0.65rem 0.85rem; text-align: left; border: 1px solid var(--border); }
+        th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+        tr:nth-child(even) td { background: #f8fafc; }
+        .takeaway-card {
+            background: #eff6ff; border: 1px solid var(--accent-border);
+            border-radius: 12px; padding: 1.5rem; margin-top: 2rem;
+        }
+        .takeaway-card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 0.75rem; }
+        @media (max-width: 768px) {
+            body { padding: 0.75rem 0.5rem; font-size: 14px; }
+            .container { width: 100%; }
+            header.guide-header { padding: 1.25rem 1rem; }
+            header.guide-header h1 { font-size: 1.3rem; }
+            .section-card { padding: 1.15rem 0.85rem; }
+            .section-card h2 { font-size: 1.15rem; }
+            pre { font-size: 0.82rem; padding: 0.85rem; }
+            table { display: block; overflow-x: auto; white-space: nowrap; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <a href="index.html" class="nav-back">← Back to Tracker</a>
+            <span class="topic-badge">Module 01: Hardware Fundamentals</span>
+        </div>
+        <header class="guide-header">
+      <span class="topic-badge">Topic 04 • Absolute Beginner Level</span>
+      <h1>04. প্রসেসর (CPU): কোর, থ্রেড ও ভার্চুয়ালাইজেশন সহজ বাংলায়</h1>
+      <div class="meta">
+          <span>⏱️ পড়ার সময়: ২০ মিনিট</span>
+          <span>🎯 উদ্দেশ্য: সিপিইউ কোর ও থ্রেডের বাস্তব পার্থক্য বোঝা এবং ভার্চুয়ালাইজেশন কনসেপ্ট ক্লিয়ার করা</span>
+      </div>
+  </header>
+
+  <div class="section-card">
+      <h2>👨‍🍳 ১. কোর ও থ্রেডের সহজ বাস্তব উদাহরণ (The Restaurant Kitchen)</h2>
+      <div class="info-box story">
+          <strong>💡 একটি রেস্তোরাঁর রান্নাঘরের গল্প:</strong><br>
+          • <strong>প্রসেসর (CPU):</strong> পুরো রান্নাঘরটি।<br>
+          • <strong>ফিজিক্যাল কোর (Core):</strong> রান্নাঘরের একজন দক্ষ প্রধান বাবুর্চি। যদি কোয়াড-কোর (৪-কোর) প্রসেসর হয়, তার মানে রান্নাঘরে ৪ জন স্বাধীন বাবুর্চি কাজ করছে।<br>
+          • <strong>লজিক্যাল থ্রেড (Thread / Hyper-Threading):</strong> প্রতিটি বাবুর্চির ২টি হাত! একজন বাবুর্চি যখন মাংসের ডেকচিতে মশলা দিয়ে ফুটতে দিল (কিছুক্ষণের জন্য অবসর), তখন সে হাত গুটিয়ে বসে না থেকে দ্বিতীয় হাত দিয়ে সালাদ কাটতে শুরু করল! একেই বলে <em>Hyper-Threading</em>।<br>
+          অর্থাৎ ৪টি কোর থাকলে হাইপার-থ্রেডিংয়ের মাধ্যমে তারা <strong>৮টি কাজ (Threads)</strong> একযোগে চালিয়ে নিতে পারে।
+      </div>
+  </div>
+
+  <div class="section-card">
+      <h2>🧩 ২. ক্লক স্পিড (GHz) ও ক্যাশ মেমোরি (Cache)</h2>
+      <ul>
+          <li><strong>ক্লক স্পিড (GHz):</strong> একজন বাবুর্চি প্রতি সেকেন্ডে কত দ্রুত হাত চালাতে পারে। যেমন 3.0 GHz মানে প্রতি সেকেন্ডে ৩০০ কোটি সাইকেল কাজ করতে পারে!</li>
+          <li><strong>ক্যাশ মেমোরি (L1, L2, L3 Cache):</strong> প্রসেসরের হাতের একদম কাছে থাকা ছোট মশলার বাটি। র‍্যামে গিয়ে ফাইল আনতে গেলে দেরি হয়, তাই বারবার যে ডেটা লাগে তা সিপিইউ নিজের ভেতরের এই ক্যাশে জমা রাখে।</li>
+      </ul>
+  </div>
+
+  <div class="section-card">
+      <h2>🌐 ৩. ভার্চুয়ালাইজেশন (Intel VT-x / AMD-V) কেন এত গুরুত্বপূর্ণ?</h2>
+      <p>আমরা যখন উইন্ডোজ বা লিনাক্স সিস্টেম অ্যাডমিনিস্ট্রেশন শিখব, তখন আমাদের পিসির ভেতরেই আরও অনেকগুলো ভার্চুয়াল কম্পিউটার (Virtual Machine - VM) তৈরি করে নেটওয়ার্কিং প্র্যাকটিস করব।</p>
+      
+      <div class="info-box alert">
+          <strong>ভার্চুয়ালাইজেশন এনাবল থাকা কেন জরুরি?</strong><br>
+          সিপিইউ-র ভেতরে একটি স্পেশাল হার্ডওয়্যার ইঞ্জিন থাকে—Intel প্রসেসরে একে বলে <strong>Intel VT-x</strong> আর AMD প্রসেসরে বলে <strong>AMD-V</strong>। এটি বন্ধ থাকলে আপনি <strong>Hyper-V, VMware বা VirtualBox</strong> সফটওয়্যার দিয়ে নতুন ভার্চুয়াল কম্পিউটার চালাতে পারবেন না। নতুন পিসিতে এটি BIOS থেকে 'Enabled' করে নিতে হয়।
+      </div>
+  </div>
+
+  <div class="section-card">
+      <h2>🛠️ ৪. প্র্যাকটিক্যাল কমান্ড: আপনার সিপিইউ-র কোর ও ভার্চুয়ালাইজেশন স্ট্যাটাস দেখা</h2>
+      <div class="terminal-box">
+          <div class="terminal-header">
+              <span>Windows PowerShell - চেক করুন কতগুলো কোর ও ভার্চুয়ালাইজেশন অন আছে কিনা</span>
+              <button class="copy-btn" onclick="copyText(this, 'Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, VirtualizationFirmwareEnabled')">📋 Copy Command</button>
+          </div>
+          <pre>Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, VirtualizationFirmwareEnabled</pre>
+      </div>
+  </div>
+
+  <div class="takeaway-card">
+      <h3>📱 Mobile Quick Takeaways (এক নজরে মনে রাখুন)</h3>
+      <ul>
+          <li><strong>কোর (Core):</strong> প্রসেসরের ভেতরের স্বাধীন হার্ডওয়্যার কর্মী।</li>
+          <li><strong>থ্রেড (Thread):</strong> হাইপার-থ্রেডিংয়ের মাধ্যমে একটি কোরকে দুটি ভার্চুয়াল কর্মীতে রূপান্তর।</li>
+          <li><strong>Intel VT-x / AMD-V:</strong> হার্ডওয়্যার ভার্চুয়ালাইজেশন, যা হাইপারভাইজার ও ল্যাব তৈরির ভিত্তি।</li>
+      </ul>
+  </div>
+    </div>
+    <script>
+        function copyText(button, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = button.innerHTML;
+                button.innerHTML = '✅ Copied!';
+                button.style.backgroundColor = '#10b981';
+                setTimeout(() => {
+                    button.innerHTML = orig;
+                    button.style.backgroundColor = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

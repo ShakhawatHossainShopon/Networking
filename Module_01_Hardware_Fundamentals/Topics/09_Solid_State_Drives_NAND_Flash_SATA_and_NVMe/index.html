@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <base href="/" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09. Solid State Drives (SSD): NAND Flash, SATA & NVMe | Module 01</title>
+    <style>
+        :root {
+            --primary: #0f172a; --accent: #2563eb; --accent-light: #eff6ff;
+            --accent-border: #bfdbfe; --text-main: #0f172a; --text-muted: #64748b;
+            --bg-page: #f8fafc; --bg-card: #ffffff; --border: #e2e8f0;
+            --code-bg: #1e293b; --terminal-bg: #090d16; --success: #10b981; --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page); color: var(--text-main); line-height: 1.7; padding: 1.5rem 1rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .nav-bar { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-back {
+            display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent);
+            text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 0.85rem;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+        }
+        .topic-badge {
+            display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--accent);
+            background: var(--accent-light); border: 1px solid var(--accent-border);
+            padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase;
+        }
+        header.guide-header {
+            background: var(--bg-card); border: 1px solid var(--border); border-left: 5px solid var(--accent);
+            border-radius: 12px; padding: 1.75rem; margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+        }
+        header.guide-header h1 { font-size: 1.65rem; color: var(--primary); margin: 0.65rem 0 0.5rem 0; line-height: 1.35; }
+        header.guide-header .meta { font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 1.25rem; flex-wrap: wrap; }
+        .section-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.75rem; margin-bottom: 1.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+        .section-card h2 {
+            font-size: 1.3rem; color: var(--primary); margin-bottom: 1rem; padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-light); display: flex; align-items: center; gap: 0.5rem;
+        }
+        .section-card h3 { font-size: 1.1rem; color: #1e293b; margin: 1.25rem 0 0.5rem 0; }
+        .section-card p { margin-bottom: 1rem; color: #334155; font-size: 1.02rem; }
+        .section-card ul, .section-card ol { margin-left: 1.5rem; margin-bottom: 1rem; color: #334155; }
+        .section-card li { margin-bottom: 0.55rem; font-size: 1rem; }
+        .info-box {
+            background: #f0fdf4; border-left: 4px solid var(--success); padding: 1rem 1.25rem;
+            border-radius: 6px; margin: 1.25rem 0; font-size: 0.98rem; color: #14532d;
+        }
+        .info-box.story { background: #eff6ff; border-left-color: var(--accent); color: #1e3a8a; }
+        .info-box.alert { background: #fffbeb; border-left-color: var(--warning); color: #78350f; }
+        .terminal-box {
+            position: relative; background: var(--terminal-bg); border-radius: 8px;
+            border: 1px solid #1e293b; margin: 1.25rem 0; overflow: hidden;
+        }
+        .terminal-header {
+            background: #111827; padding: 0.45rem 1rem; display: flex;
+            justify-content: space-between; align-items: center; font-size: 0.78rem;
+            color: #6ee7b7; border-bottom: 1px solid #1e293b; font-family: monospace;
+        }
+        .copy-btn {
+            background: #334155; color: #f8fafc; border: none; padding: 0.25rem 0.65rem;
+            border-radius: 4px; font-size: 0.75rem; cursor: pointer; font-weight: 500;
+            display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;
+        }
+        .copy-btn:hover { background: #475569; }
+        pre {
+            padding: 1.25rem; overflow-x: auto; color: #f8fafc;
+            font-family: "Consolas", "Courier New", Courier, monospace; font-size: 0.9rem; line-height: 1.55;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.92rem; }
+        th, td { padding: 0.65rem 0.85rem; text-align: left; border: 1px solid var(--border); }
+        th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+        tr:nth-child(even) td { background: #f8fafc; }
+        .takeaway-card {
+            background: #eff6ff; border: 1px solid var(--accent-border);
+            border-radius: 12px; padding: 1.5rem; margin-top: 2rem;
+        }
+        .takeaway-card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 0.75rem; }
+        @media (max-width: 768px) {
+            body { padding: 0.75rem 0.5rem; font-size: 14px; }
+            .container { width: 100%; }
+            header.guide-header { padding: 1.25rem 1rem; }
+            header.guide-header h1 { font-size: 1.3rem; }
+            .section-card { padding: 1.15rem 0.85rem; }
+            .section-card h2 { font-size: 1.15rem; }
+            pre { font-size: 0.82rem; padding: 0.85rem; }
+            table { display: block; overflow-x: auto; white-space: nowrap; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <a href="index.html" class="nav-back">← Back to Tracker</a>
+            <span class="topic-badge">Module 01: Hardware Fundamentals</span>
+        </div>
+        <header class="guide-header">
+      <span class="topic-badge">Topic 09 • Absolute Beginner Level</span>
+      <h1>09. সলিড স্টেট ড্রাইভ (SSD): কোনো শব্দ নেই, শুধুই গতি</h1>
+      <div class="meta">
+          <span>⏱️ পড়ার সময়: ১৮ মিনিট</span>
+          <span>🎯 উদ্দেশ্য: এসএসডি কেন হার্ডডিস্কের চেয়ে বহু গুণ দ্রুত এবং সাটা বনাম এনভিএমই-এর পার্থক্য বোঝা</span>
+      </div>
+  </header>
+
+  <div class="section-card">
+      <h2>🚀 ১. এসএসডি কেন এত দ্রুত? (The Semiconductor Revolution)</h2>
+      <p>হার্ডডিস্কে কোনো ফাইল খুঁজতে হলে মোটর ঘুরিয়ে নির্দিষ্ট জায়গায় হাতল নিয়ে যেতে হতো (Seek Time)। কিন্তু এসএসডি (SSD)-তে কোনো চলমান চাকা বা হাতল নেই!</p>
+      <div class="info-box story">
+          <strong>পেনড্রাইভের মতো চিপ ভিত্তিক মেমোরি:</strong><br>
+          এসএসডি তৈরি হয় কোটি কোটি সিলিকন মেমোরি চিপ (NAND Flash) দিয়ে। বিদ্যুৎ চলে গেলেও এর ফ্ল্যাশ সেলে ডেটা ইলেকট্রন আকারে আটকে থাকে। যেহেতু কোনো মেকানিক্যাল দেরি নেই, তাই ক্লিক করার সাথে সাথে সেকেন্ডের ভগ্নাংশে যেকোনো ফাইল ওপেন হয়ে যায়!
+      </div>
+  </div>
+
+  <div class="section-card">
+      <h2>⚡ ২. SATA SSD বনাম NVMe M.2 SSD</h2>
+      <table>
+          <thead>
+              <tr>
+                  <th>বৈশিষ্ট্য</th>
+                  <th>SATA SSD (2.5 Inch)</th>
+                  <th>NVMe M.2 SSD</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td><strong>দেখতে কেমন?</strong></td>
+                  <td>ছোট পাতলা বিস্কুটের মতো বক্স, ক্যাবল দিয়ে মাদারবোর্ডে লাগে।</td>
+                  <td>আঙুলের মতো পাতলা চিপ, সরাসরি মাদারবোর্ডের স্লটে স্ক্রু দিয়ে বসে।</td>
+              </tr>
+              <tr>
+                  <td><strong>যোগাযোগের পথ</strong></td>
+                  <td>পুরোনো ধীরগতির SATA কেবলের মাধ্যমে (SATA Controller)।</td>
+                  <td>সরাসরি প্রসেসরের হাই-স্পিড <strong>PCIe Bus</strong> দিয়ে!</td>
+              </tr>
+              <tr>
+                  <td><strong>গতি (Speed)</strong></td>
+                  <td>সর্বোচ্চ <strong>500 – 550 MB/s</strong></td>
+                  <td><strong>3,500 থেকে 7,500+ MB/s!</strong> (১০ থেকে ১৫ গুণ দ্রুত!)</td>
+              </tr>
+          </tbody>
+      </table>
+  </div>
+
+  <div class="section-card">
+      <h2>⏳ ৩. এসএসডি-র আয়ু ও স্বাস্থ্য (TBW & TRIM)</h2>
+      <p>এসএসডি-র সিলিকন সেলে নির্দিষ্ট সংখ্যক বার ডেটা রাইট করা যায়।</p>
+      <ul>
+          <li><strong>TBW (Terabytes Written):</strong> একটি ড্রাইভের লাইফটাইমে মোট কত টেরাবাইট তথ্য লেখা নিরাপদ। যেমন 600 TBW মানে ৬০০ টেরাবাইট ডেটা লেখা পর্যন্ত কোনো সমস্যা হবে না।</li>
+          <li><strong>TRIM Command:</strong> আপনি কোনো ফাইল ডিলিট করলে অপারেটিং সিস্টেম এসএসডি-কে আগেই জানিয়ে দেয় যে ওই সেলটি খালি করে ফেলতে হবে, যাতে পরবর্তীতে নতুন ডেটা দ্রুত লেখা যায়।</li>
+      </ul>
+  </div>
+
+  <div class="takeaway-card">
+      <h3>📱 Mobile Quick Takeaways (এক নজরে মনে রাখুন)</h3>
+      <ul>
+          <li><strong>No Moving Parts:</strong> এসএসডি পুরোপুরি নিঃশব্দ এবং ড্রপ বা ঝাঁকুনিতে নষ্ট হয় না।</li>
+          <li><strong>NVMe M.2:</strong> সরাসরি PCIe বাসের সাথে যুক্ত হয়ে ৭,০০০+ MB/s গতি প্রদান করে।</li>
+          <li><strong>TRIM:</strong> ডিলিট করা ব্লককে প্রস্তুত রেখে এসএসডির গতি ও আয়ু বজায় রাখে।</li>
+      </ul>
+  </div>
+    </div>
+    <script>
+        function copyText(button, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = button.innerHTML;
+                button.innerHTML = '✅ Copied!';
+                button.style.backgroundColor = '#10b981';
+                setTimeout(() => {
+                    button.innerHTML = orig;
+                    button.style.backgroundColor = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

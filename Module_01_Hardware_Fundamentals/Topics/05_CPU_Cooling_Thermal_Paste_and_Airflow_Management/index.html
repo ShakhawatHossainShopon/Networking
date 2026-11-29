@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <base href="/" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05. CPU Cooling, Thermal Paste & Airflow Management | Module 01</title>
+    <style>
+        :root {
+            --primary: #0f172a; --accent: #2563eb; --accent-light: #eff6ff;
+            --accent-border: #bfdbfe; --text-main: #0f172a; --text-muted: #64748b;
+            --bg-page: #f8fafc; --bg-card: #ffffff; --border: #e2e8f0;
+            --code-bg: #1e293b; --terminal-bg: #090d16; --success: #10b981; --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page); color: var(--text-main); line-height: 1.7; padding: 1.5rem 1rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .nav-bar { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-back {
+            display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent);
+            text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 0.85rem;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+        }
+        .topic-badge {
+            display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--accent);
+            background: var(--accent-light); border: 1px solid var(--accent-border);
+            padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase;
+        }
+        header.guide-header {
+            background: var(--bg-card); border: 1px solid var(--border); border-left: 5px solid var(--accent);
+            border-radius: 12px; padding: 1.75rem; margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+        }
+        header.guide-header h1 { font-size: 1.65rem; color: var(--primary); margin: 0.65rem 0 0.5rem 0; line-height: 1.35; }
+        header.guide-header .meta { font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 1.25rem; flex-wrap: wrap; }
+        .section-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.75rem; margin-bottom: 1.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+        .section-card h2 {
+            font-size: 1.3rem; color: var(--primary); margin-bottom: 1rem; padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-light); display: flex; align-items: center; gap: 0.5rem;
+        }
+        .section-card h3 { font-size: 1.1rem; color: #1e293b; margin: 1.25rem 0 0.5rem 0; }
+        .section-card p { margin-bottom: 1rem; color: #334155; font-size: 1.02rem; }
+        .section-card ul, .section-card ol { margin-left: 1.5rem; margin-bottom: 1rem; color: #334155; }
+        .section-card li { margin-bottom: 0.55rem; font-size: 1rem; }
+        .info-box {
+            background: #f0fdf4; border-left: 4px solid var(--success); padding: 1rem 1.25rem;
+            border-radius: 6px; margin: 1.25rem 0; font-size: 0.98rem; color: #14532d;
+        }
+        .info-box.story {
+            background: #eff6ff; border-left-color: var(--accent); color: #1e3a8a;
+        }
+        .info-box.alert { background: #fffbeb; border-left-color: var(--warning); color: #78350f; }
+        .terminal-box {
+            position: relative; background: var(--terminal-bg); border-radius: 8px;
+            border: 1px solid #1e293b; margin: 1.25rem 0; overflow: hidden;
+        }
+        .terminal-header {
+            background: #111827; padding: 0.45rem 1rem; display: flex;
+            justify-content: space-between; align-items: center; font-size: 0.78rem;
+            color: #6ee7b7; border-bottom: 1px solid #1e293b; font-family: monospace;
+        }
+        .copy-btn {
+            background: #334155; color: #f8fafc; border: none; padding: 0.25rem 0.65rem;
+            border-radius: 4px; font-size: 0.75rem; cursor: pointer; font-weight: 500;
+            display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;
+        }
+        .copy-btn:hover { background: #475569; }
+        pre {
+            padding: 1.25rem; overflow-x: auto; color: #f8fafc;
+            font-family: "Consolas", "Courier New", Courier, monospace; font-size: 0.9rem; line-height: 1.55;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.92rem; }
+        th, td { padding: 0.65rem 0.85rem; text-align: left; border: 1px solid var(--border); }
+        th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+        tr:nth-child(even) td { background: #f8fafc; }
+        .takeaway-card {
+            background: #eff6ff; border: 1px solid var(--accent-border);
+            border-radius: 12px; padding: 1.5rem; margin-top: 2rem;
+        }
+        .takeaway-card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 0.75rem; }
+        @media (max-width: 768px) {
+            body { padding: 0.75rem 0.5rem; font-size: 14px; }
+            .container { width: 100%; }
+            header.guide-header { padding: 1.25rem 1rem; }
+            header.guide-header h1 { font-size: 1.3rem; }
+            .section-card { padding: 1.15rem 0.85rem; }
+            .section-card h2 { font-size: 1.15rem; }
+            pre { font-size: 0.82rem; padding: 0.85rem; }
+            table { display: block; overflow-x: auto; white-space: nowrap; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <a href="index.html" class="nav-back">← Back to Tracker</a>
+            <span class="topic-badge">Module 01: Hardware Fundamentals</span>
+        </div>
+        <header class="guide-header">
+      <span class="topic-badge">Topic 05 • Absolute Beginner Level</span>
+      <h1>05. প্রসেসর ঠান্ডা রাখার উপায়: কুলার, থার্মাল পেস্ট ও এয়ারফ্লো</h1>
+      <div class="meta">
+          <span>⏱️ পড়ার সময়: ১৫ মিনিট</span>
+          <span>🎯 উদ্দেশ্য: প্রসেসর কেন মাত্রাতিরিক্ত গরম হয় এবং কীভাবে নিরাপদ তাপমাত্রায় রাখতে হয় তা জানা</span>
+      </div>
+  </header>
+
+  <div class="section-card">
+      <h2>🔥 ১. প্রসেসর কেন গরম হয়? (Thermal Throttling)</h2>
+      <p>একটি প্রসেসরের ভেতরে কোটি কোটি অতি ক্ষুদ্র ট্রানজিস্টর দিয়ে বিদ্যুৎ চলাচলের সময় তীব্র তাপ উৎপন্ন হয়। যদি এই তাপ সরানো না যায়, তবে কয়েক সেকেন্ডের মধ্যে সিপিইউ-র তাপমাত্রা ১০০ ডিগ্রি সেলসিয়াসের ওপরে চলে যাবে!</p>
+      
+      <div class="info-box alert">
+          <strong>থার্মাল থ্রটলিং (Thermal Throttling) কী?</strong><br>
+          সিপিইউ পুড়ে যাওয়া থেকে বাঁচার জন্য নিজের গতি কমিয়ে অর্ধেক বা এক-তৃতীয়াংশ করে ফেলে। তখন আপনার পিসি বা সার্ভার মারাত্মক স্লো ও হ্যাং হয়ে যায়। একেই থার্মাল থ্রটলিং বলে।
+      </div>
+  </div>
+
+  <div class="section-card">
+      <h2>🧴 ২. থার্মাল পেস্ট (Thermal Paste) কী ও কেন লাগানো হয়?</h2>
+      <p>প্রসেসরের ওপর একটি ধাতব ঢাকনা থাকে এবং তার ওপর কুলারের তামার বেস বসানো হয়। খালি চোখে এই দুটি সারফেস মসৃণ মনে হলেও মাইক্রোস্কোপ দিয়ে দেখলে দেখা যাবে এদের মাঝে অসংখ্য অণুবীক্ষণিক বাতাসভর্তি খাঁজ রয়েছে। বাতাস তাপের কুপরিবাহী, ফলে তাপ কুলারে যেতে পারে না।</p>
+      <div class="info-box story">
+          <strong>থার্মাল পেস্টের জাদুকরী ভূমিকা:</strong><br>
+          একটি গ্রে বা সিলভার রঙের বিশেষ পেস্ট, যা প্রসেসরের ওপর মটরের দানার মতো দিয়ে তার ওপর কুলার চেপে বসানো হয়। এই পেস্টটি সমস্ত ফাঁকফোকর থেকে বাতাস বের করে দিয়ে প্রসেসরের তাপ সরাসরি কুলারে পাঠিয়ে দেয়।
+      </div>
+  </div>
+
+  <div class="section-card">
+      <h2>🌬️ ৩. কেসিং ও ডাটা সেন্টারের এয়ারফ্লো (Airflow Management)</h2>
+      <p>কম্পিউটার কেসিংয়ের ভেতর সঠিক বাতাস চলাচলের নিয়ম হলো <strong>সামনে ও নিচ দিয়ে ঠান্ডা বাতাস ঢুকবে (Intake)</strong> এবং <strong>পেছন ও ওপর দিয়ে গরম বাতাস বের হয়ে যাবে (Exhaust)</strong>।</p>
+      <p>ডাটা সেন্টারে সার্ভার র‍্যাকগুলোকে এমনভাবে সাজানো হয় যাকে বলে <strong>Cold Aisle & Hot Aisle</strong>। সার্ভারের সামনের মুখ থাকে ঠান্ডা বাতাসে এবং পেছনের অংশ থাকে যেখানে সার্ভারের ফ্যানগুলো প্রচণ্ড বেগে গরম বাতাস নিষ্কাশন করে দেয়।</p>
+  </div>
+
+  <div class="takeaway-card">
+      <h3>📱 Mobile Quick Takeaways (এক নজরে মনে রাখুন)</h3>
+      <ul>
+          <li><strong>থার্মাল পেস্ট:</strong> প্রসেসর ও কুলারের মধ্যকার অদৃশ্য বাতাসের ফাঁকা জায়গা ভরাট করে তাপ পরিবহন নিশ্চিত করে।</li>
+          <li><strong>থার্মাল থ্রটলিং:</strong> অতিরিক্ত গরমে প্রসেসর নিজে থেকেই গতি কমিয়ে সিস্টেম রক্ষা করে।</li>
+          <li><strong>সঠিক এয়ারফ্লো:</strong> সামনে দিয়ে ঠান্ডা বাতাস ভেতরে ঢোকা এবং পেছন দিয়ে গরম বাতাস বের করে দেওয়া।</li>
+      </ul>
+  </div>
+    </div>
+    <script>
+        function copyText(button, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = button.innerHTML;
+                button.innerHTML = '✅ Copied!';
+                button.style.backgroundColor = '#10b981';
+                setTimeout(() => {
+                    button.innerHTML = orig;
+                    button.style.backgroundColor = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
