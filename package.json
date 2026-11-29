@@ -1,7 +1,7 @@
 {
-  "name": "nodejs-tracker",
+  "name": "network-systems-tracker",
   "version": "1.0.0",
-  "description": "Node.js Web Backend Engineering Curriculum Tracker with MongoDB Atlas Sync",
+  "description": "Enterprise Network & Systems Administration Engineering Tracker with MongoDB Atlas Sync",
   "scripts": {
     "start": "node server.js"
   },

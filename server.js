@@ -67,5 +67,5 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`🚀 Tracker server running locally at: http://localhost:${PORT}`);
-  console.log(`📡 Connected to MongoDB Atlas: nodejs_tracker`);
+  console.log(`📡 Connected to MongoDB Atlas: network_tracker`);
 });

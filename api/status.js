@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
 
   try {
     const client = await connectToDatabase();
-    const db = client.db('nodejs_tracker');
+    const db = client.db('network_tracker');
     const collection = db.collection('status');
 
     if (req.method === 'GET' || req.method === 'HEAD') {

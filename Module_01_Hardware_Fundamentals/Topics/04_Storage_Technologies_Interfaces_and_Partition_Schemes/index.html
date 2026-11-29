@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <base href="/" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04. Storage Technologies, Interfaces & Partition Schemes | Module 01</title>
+    <style>
+        :root {
+            --primary: #0f172a; --accent: #2563eb; --accent-light: #eff6ff;
+            --accent-border: #bfdbfe; --text-main: #0f172a; --text-muted: #64748b;
+            --bg-page: #f8fafc; --bg-card: #ffffff; --border: #e2e8f0;
+            --code-bg: #1e293b; --terminal-bg: #090d16; --success: #10b981; --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page); color: var(--text-main); line-height: 1.65; padding: 1.5rem 1rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .nav-bar { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-back {
+            display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent);
+            text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 0.85rem;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+        }
+        .topic-badge {
+            display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--accent);
+            background: var(--accent-light); border: 1px solid var(--accent-border);
+            padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase;
+        }
+        header.guide-header {
+            background: var(--bg-card); border: 1px solid var(--border); border-left: 5px solid var(--accent);
+            border-radius: 12px; padding: 1.75rem; margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+        }
+        header.guide-header h1 { font-size: 1.65rem; color: var(--primary); margin: 0.65rem 0 0.5rem 0; line-height: 1.35; }
+        header.guide-header .meta { font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 1.25rem; flex-wrap: wrap; }
+        .section-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.75rem; margin-bottom: 1.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+        .section-card h2 {
+            font-size: 1.3rem; color: var(--primary); margin-bottom: 1rem; padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-light); display: flex; align-items: center; gap: 0.5rem;
+        }
+        .section-card h3 { font-size: 1.1rem; color: #1e293b; margin: 1.25rem 0 0.5rem 0; }
+        .section-card p { margin-bottom: 1rem; color: #334155; font-size: 1rem; }
+        .section-card ul, .section-card ol { margin-left: 1.5rem; margin-bottom: 1rem; color: #334155; }
+        .section-card li { margin-bottom: 0.45rem; }
+        .info-box {
+            background: #f0fdf4; border-left: 4px solid var(--success); padding: 1rem 1.25rem;
+            border-radius: 6px; margin: 1.25rem 0; font-size: 0.95rem; color: #14532d;
+        }
+        .info-box.alert { background: #fffbeb; border-left-color: var(--warning); color: #78350f; }
+        .terminal-box {
+            position: relative; background: var(--terminal-bg); border-radius: 8px;
+            border: 1px solid #1e293b; margin: 1.25rem 0; overflow: hidden;
+        }
+        .terminal-header {
+            background: #111827; padding: 0.45rem 1rem; display: flex;
+            justify-content: space-between; align-items: center; font-size: 0.78rem;
+            color: #6ee7b7; border-bottom: 1px solid #1e293b; font-family: monospace;
+        }
+        .copy-btn {
+            background: #334155; color: #f8fafc; border: none; padding: 0.25rem 0.65rem;
+            border-radius: 4px; font-size: 0.75rem; cursor: pointer; font-weight: 500;
+            display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;
+        }
+        .copy-btn:hover { background: #475569; }
+        pre {
+            padding: 1.25rem; overflow-x: auto; color: #f8fafc;
+            font-family: "Consolas", "Courier New", Courier, monospace; font-size: 0.9rem; line-height: 1.55;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.92rem; }
+        th, td { padding: 0.65rem 0.85rem; text-align: left; border: 1px solid var(--border); }
+        th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+        tr:nth-child(even) td { background: #f8fafc; }
+        .takeaway-card {
+            background: #eff6ff; border: 1px solid var(--accent-border);
+            border-radius: 12px; padding: 1.5rem; margin-top: 2rem;
+        }
+        .takeaway-card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 0.75rem; }
+        @media (max-width: 768px) {
+            body { padding: 0.75rem 0.5rem; font-size: 14px; }
+            .container { width: 100%; }
+            header.guide-header { padding: 1.25rem 1rem; }
+            header.guide-header h1 { font-size: 1.3rem; }
+            .section-card { padding: 1.15rem 0.85rem; }
+            .section-card h2 { font-size: 1.15rem; }
+            pre { font-size: 0.82rem; padding: 0.85rem; }
+            table { display: block; overflow-x: auto; white-space: nowrap; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <a href="index.html" class="nav-back">← Back to Tracker</a>
+            <span class="topic-badge">Module 01 • Topic 04</span>
+        </div>
+
+        <header class="guide-header">
+            <span class="topic-badge">Module 01: Hardware Fundamentals</span>
+            <h1>04. Storage Technologies, Interfaces & Partition Schemes</h1>
+            <div class="meta">
+                <span>⏱️ Estimated Reading: 24 mins</span>
+                <span>🎯 Domain: HDD/SSD Internals, SAS/NVMe Bus Protocols & Disk Partitioning</span>
+            </div>
+        </header>
+
+        <!-- SECTION 1 -->
+        <div class="section-card">
+            <h2>💽 ১. স্টোরেজ মিডিয়া: মেকানিক্যাল HDD বনাম সলিড স্টেট SSD</h2>
+            <p>সার্ভার এবং ডাটা সেন্টারে ডেটা স্থায়ীভাবে ধরে রাখার জন্য প্রধানত দুটি প্রযুক্তি কাজ করে:</p>
+            
+            <h3>মেকানিক্যাল হার্ড ডিস্ক ড্রাইভ (HDD)</h3>
+            <p>ম্যাগনেটিক প্লাটার (Platters), দ্রুত ঘূর্ণনশীল স্পিন্ডল মোটর এবং রিড/রাইট হেডযুক্ত একচুয়েটর আর্মের সমন্বয়ে গঠিত।</p>
+            <ul>
+                <li><strong>ঘূর্ণন গতি (Spindle Speed):</strong> সাধারণ পিসিতে 5400/7200 RPM। এন্টারপ্রাইজ SAS ড্রাইভে <strong>10,000 RPM</strong> বা <strong>15,000 RPM</strong>, যা উচ্চ আইওপিএস (IOPS) সরবরাহ করে।</li>
+                <li><strong>ব্যবহারিক ক্ষেত্র:</strong> বিশাল ধারণক্ষমতার কোল্ড ডেটা, ফাইল ব্যাকআপ, সিসিটিভি ফুটেজ ও আর্কাইভ স্টোরেজ।</li>
+            </ul>
+
+            <h3>সলিড স্টেট ড্রাইভ (SSD) ও NAND Flash মেমোরি</h3>
+            <p>কোনো মুভিং পার্টস ছাড়া সেমিকন্ডাক্টর NAND ফ্ল্যাশ চিপের মাধ্যমে ডেটা ইলেকট্রনিকভাবে সেলে সঞ্চিত রাখে।</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>NAND সেল টাইপ</th>
+                        <th>প্রতি সেলে বিট</th>
+                        <th>স্পিড ও লেটেন্সি</th>
+                        <th>সহনশীলতা (P/E Cycles)</th>
+                        <th>ব্যবহারের ক্ষেত্র</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>SLC (Single-Level Cell)</strong></td><td>1 bit</td><td>সর্বোচ্চ দ্রুততম</td><td>~100,000 cycles</td><td>মিশন-ক্রিটিক্যাল এন্টারপ্রাইজ লগ</td></tr>
+                    <tr><td><strong>MLC (Multi-Level Cell)</strong></td><td>2 bits</td><td>খুব দ্রুত</td><td>~10,000 cycles</td><td>এন্টারপ্রাইজ সার্ভার ও ডাটাবেজ</td></tr>
+                    <tr><td><strong>TLC (Triple-Level Cell)</strong></td><td>3 bits</td><td>ব্যালেন্সড</td><td>~3,000 cycles</td><td>মেইনস্ট্রিম সার্ভার ও ক্লায়েন্ট ওএস</td></tr>
+                    <tr><td><strong>QLC (Quad-Level Cell)</strong></td><td>4 bits</td><td>ধীরগতির রাইট</td><td>~1,000 cycles</td><td>লার্জ ক্যাপাসিটি রিড-ইনটেনসিভ স্টোরেজ</td></tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>SSD Endurance মেট্রিক্স:</strong><br>
+                • <strong>TBW (Terabytes Written):</strong> একটি ড্রাইভের লাইফটাইমে মোট কত টেরাবাইট রাইট করা নিরাপদ।<br>
+                • <strong>DWPD (Drive Writes Per Day):</strong> ওয়ারেন্টি পিরিয়ডে প্রতিদিন ড্রাইভের সম্পূর্ণ সাইজ কতবার রি-রাইট করা যাবে (যেমন 1.0 DWPD বা 3.0 DWPD এন্টারপ্রাইজ ড্রাইভ)।
+            </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="section-card">
+            <h2>🔌 ২. ইন্টারফেস ও প্রোটোকল: SATA, SAS এবং NVMe</h2>
+            <p>স্টোরেজ ড্রাইভ মাদারবোর্ড এবং প্রসেসরের সাথে কীভাবে সংযুক্ত হয়, তা ড্রাইভের স্পিড এবং সার্ভার রিডান্ডেন্সির জন্য অত্যন্ত গুরুত্বপূর্ণ।</p>
+
+            <h3>SATA III (Serial ATA)</h3>
+            <ul>
+                <li><strong>স্পিড:</strong> 6 Gbps (~550 MB/s ম্যাক্সিমাম ট্রান্সফার রেট)।</li>
+                <li><strong>প্রোটোকল:</strong> AHCI (পুরোনো স্পিনিং হার্ডড্রাইভের জন্য ডিজাইন করা, মাত্র ১টি কমান্ড কিউ, ৩২ কমান্ড ডেপথ)।</li>
+                <li><strong>সীমাবদ্ধতা:</strong> হাফ-ডুপ্লেক্স (একসাথে রিড ও রাইট করতে পারে না) এবং সিঙ্গেল-কন্ট্রোলার সাপোর্ট।</li>
+            </ul>
+
+            <h3>SAS (Serial Attached SCSI) - এন্টারপ্রাইজ ব্যাকবোন</h3>
+            <ul>
+                <li><strong>স্পিড:</strong> 12 Gbps (SAS-3) অথবা 24 Gbps (SAS-4)।</li>
+                <li><strong>ডুয়াল-পোর্ট রিডান্ডেন্সি:</strong> SAS ড্রাইভের নিচে ২টি স্বাধীন ডেটা চ্যানেল থাকে। অর্থাৎ ২টি পৃথক সার্ভার বা ২টি পৃথক RAID কন্ট্রোলার একই ড্রাইভের সাথে যুক্ত থাকতে পারে (High Availability SAN/JBOD)।</li>
+                <li><strong>ফুল-ডুপ্লেক্স:</strong> একই সাথে ফুল স্পিডে ডেটা রিড ও রাইট করতে পারে।</li>
+            </ul>
+
+            <h3>NVMe (Non-Volatile Memory Express) - নেক্সট-জেন স্পিড</h3>
+            <ul>
+                <li><strong>প্রোটোকল ও বাস:</strong> এটি কোনো ধীরগতির ড্রাইভ কন্ট্রোলার ব্যবহার করে না, বরং সরাসরি <strong>PCIe Bus</strong> দিয়ে প্রসেসরের সাথে যুক্ত হয়।</li>
+                <li><strong>কমান্ড প্যারালালিিজম:</strong> একসাথে <strong>64,000 টি কমান্ড কিউ</strong> এবং প্রতি কিউতে <strong>64,000 টি কমান্ড</strong> একযোগে এক্সিকিউট করতে পারে!</li>
+                <li><strong>ফর্ম ফ্যাক্টর:</strong> কনজিউমার সিস্টেমে <em>M.2</em>। সার্ভারে <strong>U.2 / U.3 (2.5" Hot-Swap)</strong> এবং <strong>EDSFF (Enterprise & Datacenter Standard Form Factor - Ruler SSD)</strong>।</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="section-card">
+            <h2>📐 ৩. ডিস্ক পার্টিশন স্কিম: MBR বনাম GPT</h2>
+            <p>একটি নতুন র হার্ডড্রাইভ বা এসএসডি-তে অপারেটিং সিস্টেম ইনস্টল বা ফাইল সিস্টেম তৈরি করার আগে পার্টিশন টেবিল তৈরি করতে হয়।</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>বৈশিষ্ট্য</th>
+                        <th>MBR (Master Boot Record)</th>
+                        <th>GPT (GUID Partition Table)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>আর্কিটেকচার</strong></td><td>লিগ্যাসি (Legacy BIOS স্ট্যান্ডার্ড)</td><td>মডার্ন (UEFI স্ট্যান্ডার্ড)</td></tr>
+                    <tr><td><strong>ম্যাক্সিমাম ডিস্ক সাইজ</strong></td><td><strong>2 TB</strong> (৩২-বিট অ্যাড্রেসিং সীমা)</td><td><strong>9.4 Zettabytes (ZB)</strong> (৬৪-বিট অ্যাড্রেসিং)</td></tr>
+                    <tr><td><strong>প্রাইমারি পার্টিশন সংখ্যা</strong></td><td>সর্বোচ্চ ৪টি (অথবা ৩টি প্রাইমারি + ১টি এক্সটেন্ডেড)</td><td>উইন্ডোজে ১২৮টি (অন্য সিস্টেমে আনলিমিটেড)</td></tr>
+                    <tr><td><strong>রিডান্ডেন্সি ও ব্যাকআপ</strong></td><td>ডিস্কের শুরুতে মাত্র ১টি সেক্টর (করাপ্ট হলে ডিস্ক আনরিডেবল)</td><td>ডিস্কের শুরুতে প্রাইমারি এবং শেষে ব্যাকআপ GPT টেবিল থাকে</td></tr>
+                    <tr><td><strong>ইন্টিগ্রিটি চেকিং</strong></td><td>নাই</td><td>CRC32 চেকসামের মাধ্যমে ডেটা করাপশন নিজে শনাক্ত করে</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="section-card">
+            <h2>🛠️ ৪. স্টোরেজ ডায়াগনস্টিক ও হেলথ কমান্ডসমূহ</h2>
+
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <span>PowerShell - Check Physical Disks, Bus Type & Health</span>
+                    <button class="copy-btn" onclick="copyText(this, 'Get-PhysicalDisk | Select-Object DeviceId, FriendlyName, MediaType, BusType, Size, OperationalStatus, HealthStatus')">📋 Copy Command</button>
+                </div>
+                <pre>Get-PhysicalDisk | Select-Object DeviceId, FriendlyName, MediaType, BusType, Size, OperationalStatus, HealthStatus</pre>
+            </div>
+
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <span>Linux Bash - Check Block Devices & Partition Layout</span>
+                    <button class="copy-btn" onclick="copyText(this, 'lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT,PTTYPE
+sudo smartctl -H /dev/sda')">📋 Copy Command</button>
+                </div>
+                <pre># View block devices with partition table type (gpt or dos/mbr)
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT,PTTYPE
+
+# Inspect S.M.A.R.T. health status of drive
+sudo smartctl -H /dev/sda</pre>
+            </div>
+        </div>
+
+        <div class="takeaway-card">
+            <h3>📱 Mobile Quick Takeaways (এক নজরে মনে রাখুন)</h3>
+            <ul>
+                <li><strong>SAS vs SATA:</strong> SAS এন্টারপ্রাইজের জন্য 12G ডুয়াল-পোর্ট ফুল-ডুপ্লেক্স রিডান্ডেন্সি প্রদান করে।</li>
+                <li><strong>NVMe:</strong> PCIe বাসের সরাসরি ব্যবহারে 64k প্যারালাল কিউ হ্যান্ডেল করে লেটেন্সি শূন্যে নামিয়ে আনে।</li>
+                <li><strong>MBR Limit:</strong> 2TB এর বেশি সাইজের ড্রাইভে MBR পার্টিশন কাজ করবে না, বাধ্যতামূলক GPT ব্যবহার করতে হবে।</li>
+                <li><strong>GPT Redundancy:</strong> ডিস্কের শেষ ভাগে স্বয়ংক্রিয় ব্যাকআপ কপি বজায় রেখে টেবিল করাপশন রোধ করে।</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function copyText(button, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = button.innerHTML;
+                button.innerHTML = '✅ Copied!';
+                button.style.backgroundColor = '#10b981';
+                setTimeout(() => {
+                    button.innerHTML = orig;
+                    button.style.backgroundColor = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

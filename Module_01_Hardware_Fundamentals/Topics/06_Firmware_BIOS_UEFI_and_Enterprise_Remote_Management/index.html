@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <base href="/" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06. Firmware, BIOS/UEFI & Enterprise Remote Management | Module 01</title>
+    <style>
+        :root {
+            --primary: #0f172a; --accent: #2563eb; --accent-light: #eff6ff;
+            --accent-border: #bfdbfe; --text-main: #0f172a; --text-muted: #64748b;
+            --bg-page: #f8fafc; --bg-card: #ffffff; --border: #e2e8f0;
+            --code-bg: #1e293b; --terminal-bg: #090d16; --success: #10b981; --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page); color: var(--text-main); line-height: 1.65; padding: 1.5rem 1rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .nav-bar { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-back {
+            display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent);
+            text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 0.85rem;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+        }
+        .topic-badge {
+            display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--accent);
+            background: var(--accent-light); border: 1px solid var(--accent-border);
+            padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase;
+        }
+        header.guide-header {
+            background: var(--bg-card); border: 1px solid var(--border); border-left: 5px solid var(--accent);
+            border-radius: 12px; padding: 1.75rem; margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+        }
+        header.guide-header h1 { font-size: 1.65rem; color: var(--primary); margin: 0.65rem 0 0.5rem 0; line-height: 1.35; }
+        header.guide-header .meta { font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 1.25rem; flex-wrap: wrap; }
+        .section-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.75rem; margin-bottom: 1.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+        .section-card h2 {
+            font-size: 1.3rem; color: var(--primary); margin-bottom: 1rem; padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-light); display: flex; align-items: center; gap: 0.5rem;
+        }
+        .section-card h3 { font-size: 1.1rem; color: #1e293b; margin: 1.25rem 0 0.5rem 0; }
+        .section-card p { margin-bottom: 1rem; color: #334155; font-size: 1rem; }
+        .section-card ul, .section-card ol { margin-left: 1.5rem; margin-bottom: 1rem; color: #334155; }
+        .section-card li { margin-bottom: 0.45rem; }
+        .info-box {
+            background: #f0fdf4; border-left: 4px solid var(--success); padding: 1rem 1.25rem;
+            border-radius: 6px; margin: 1.25rem 0; font-size: 0.95rem; color: #14532d;
+        }
+        .info-box.alert { background: #fffbeb; border-left-color: var(--warning); color: #78350f; }
+        .terminal-box {
+            position: relative; background: var(--terminal-bg); border-radius: 8px;
+            border: 1px solid #1e293b; margin: 1.25rem 0; overflow: hidden;
+        }
+        .terminal-header {
+            background: #111827; padding: 0.45rem 1rem; display: flex;
+            justify-content: space-between; align-items: center; font-size: 0.78rem;
+            color: #6ee7b7; border-bottom: 1px solid #1e293b; font-family: monospace;
+        }
+        .copy-btn {
+            background: #334155; color: #f8fafc; border: none; padding: 0.25rem 0.65rem;
+            border-radius: 4px; font-size: 0.75rem; cursor: pointer; font-weight: 500;
+            display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;
+        }
+        .copy-btn:hover { background: #475569; }
+        pre {
+            padding: 1.25rem; overflow-x: auto; color: #f8fafc;
+            font-family: "Consolas", "Courier New", Courier, monospace; font-size: 0.9rem; line-height: 1.55;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.92rem; }
+        th, td { padding: 0.65rem 0.85rem; text-align: left; border: 1px solid var(--border); }
+        th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+        tr:nth-child(even) td { background: #f8fafc; }
+        .takeaway-card {
+            background: #eff6ff; border: 1px solid var(--accent-border);
+            border-radius: 12px; padding: 1.5rem; margin-top: 2rem;
+        }
+        .takeaway-card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 0.75rem; }
+        @media (max-width: 768px) {
+            body { padding: 0.75rem 0.5rem; font-size: 14px; }
+            .container { width: 100%; }
+            header.guide-header { padding: 1.25rem 1rem; }
+            header.guide-header h1 { font-size: 1.3rem; }
+            .section-card { padding: 1.15rem 0.85rem; }
+            .section-card h2 { font-size: 1.15rem; }
+            pre { font-size: 0.82rem; padding: 0.85rem; }
+            table { display: block; overflow-x: auto; white-space: nowrap; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <a href="index.html" class="nav-back">← Back to Tracker</a>
+            <span class="topic-badge">Module 01 • Topic 06</span>
+        </div>
+
+        <header class="guide-header">
+            <span class="topic-badge">Module 01: Hardware Fundamentals</span>
+            <h1>06. Firmware, BIOS/UEFI & Enterprise Remote Management (iDRAC/iLO)</h1>
+            <div class="meta">
+                <span>⏱️ Estimated Reading: 25 mins</span>
+                <span>🎯 Domain: Low-Level Firmware, TPM Security & Out-of-Band Server Control</span>
+            </div>
+        </header>
+
+        <!-- SECTION 1 -->
+        <div class="section-card">
+            <h2>💻 ১. ফার্মওয়্যার ইভোলিউশন: Legacy BIOS বনাম আধুনিক UEFI</h2>
+            <p>কম্পিউটার বা সার্ভারের পাওয়ার বাটন চাপার পর অপারেটিং সিস্টেম লোড হওয়ার আগে হার্ডওয়্যার ইনিশিয়ালাইজ করার জন্য মাদারবোর্ডের নন-ভোলাটাইল ফ্ল্যাশ রম (EEPROM) এ যে লো-লেভেল সফটওয়্যার থাকে, তাকে <strong>ফার্মওয়্যার (Firmware)</strong> বলে।</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ফিচার</th>
+                        <th>Legacy BIOS (Basic Input/Output System)</th>
+                        <th>Modern UEFI (Unified Extensible Firmware Interface)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>প্রসেসর মোড</strong></td><td>16-bit Real Mode (1MB মেমোরি সীমা)</td><td>32-bit বা 64-bit Protected Mode (বিশাল র‍্যাম সাপোর্ট)</td></tr>
+                    <tr><td><strong>বুট ড্রাইভ সাপোর্ট</strong></td><td>কেবল MBR পার্টিশন (সর্বোচ্চ 2TB ড্রাইভ)</td><td>GPT পার্টিশন (9.4 Zettabytes ড্রাইভ সাপোর্ট)</td></tr>
+                    <tr><td><strong>ইউজার ইন্টারফেস</strong></td><td>পুরোনো টেক্সট-বেসড ব্লু স্ক্রিন, শুধু কীবোর্ড</td><td>হাই-রেজোলিউশন গ্রাফিক্যাল ইন্টারফেস, মাউস সাপোর্ট</td></tr>
+                    <tr><td><strong>নেটওয়ার্ক বুট (PXE)</strong></td><td>খুবই প্রাথমিক ও ধীরগতির TFTP</td><td>নেটিভ IPv4/IPv6 ফুল নেটওয়ার্ক স্ট্যাক ও ড্রাইভার সাপোর্ট</td></tr>
+                    <tr><td><strong>বুট স্পিড</strong></td><td>ধীরগতির হার্ডওয়্যার ইনিশিয়ালাইজেশন</td><td>ফাস্ট প্যারালাল ডিভাইস ড্রাইভার ইনিশিয়ালাইজেশন</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="section-card">
+            <h2>🔒 ২. হার্ডওয়্যার সিকিউরিটি: Secure Boot ও TPM 2.0</h2>
+            
+            <h3>Secure Boot (সিকিউর বুট)</h3>
+            <p>Secure Boot হলো UEFI-এর একটি শক্তিশালী সিকিউরিটি স্ট্যান্ডার্ড। এটি নিশ্চিত করে যে সিস্টেম বুট করার সময় কেবলমাত্র অনুমোদিত ও ডিজিটাল সার্টিফিকেট দ্বারা সাইন করা বুটলোডার (যেমন Microsoft Windows Boot Manager বা Red Hat shim) এবং কার্নেল ড্রাইভ রান করতে পারবে। এর ফলে ম্যালওয়্যার, বুটকিট (Bootkit) বা রুWebKit অপারেটিং সিস্টেমের কার্নেলের নিচে বাসা বাঁধতে পারে না।</p>
+
+            <h3>TPM 2.0 (Trusted Platform Module)</h3>
+            <p>TPM হলো মাদারবোর্ডে থাকা একটি ডেডিকেটেড হার্ডওয়্যার ক্রিপ্টোগ্রাফিক চিপ (বা প্রসেসর ভিত্তিক fTPM)।</p>
+            <ul>
+                <li><strong>কী স্টোরেজ:</strong> উইন্ডোজের <strong>BitLocker</strong> ড্রাইভ এনক্রিপশনের প্রাইভেট কী নিরাপদে এই হার্ডওয়্যারের ভেতরে তালাবদ্ধ থাকে। কোনো হ্যাকার যদি সার্ভার থেকে হার্ডডিস্ক খুলে নিজের কম্পিউটারে লাগায়, TPM কী ছাড়া ডেটা পড়তে পারবে না।</li>
+                <li><strong>Hardware Attestation:</strong> বুট সিকোয়েন্সের প্রতিটি স্টেজের ক্রিপ্টোগ্রাফিক হ্যাশ মেপে সিস্টেমের ইন্টিগ্রিটি নিশ্চিত করে। এটি উইন্ডোজ ১১ এবং আধুনিক সার্ভার ওএসের বাধ্যতামূলক রিকোয়ারমেন্ট।</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="section-card">
+            <h2>🚨 ৩. POST (Power-On Self-Test) ও ডায়াগনস্টিক ইন্ডিকেটর</h2>
+            <p>সার্ভার চালুর সাথে সাথে ফার্মওয়্যার সিস্টেমের গুরুত্বপূর্ণ হার্ডওয়্যারগুলো ঠিক আছে কিনা তা পরীক্ষা করে। একে <strong>POST</strong> বলা হয়।</p>
+            <ul>
+                <li><strong>POST ধাপসমূহ:</strong> পাওয়ার গুড সিগন্যাল যাচাই -> সিপিইউ রেজিস্টার টেস্ট -> সিস্টেম র‍্যাম ইনিশিয়ালাইজেশন ও সাইজিং -> ভিডিও ডিসপ্লে আউটপুট -> স্টোরেজ ও নেটওয়ার্ক ডিভাইস ডিটেকশন -> বুট ডিভাইস হ্যান্ডওভার।</li>
+                <li><strong>Beep Codes:</strong> যদি কোনো কারণে মনিটরে ডিসপ্লে আসার আগেই এরর হয়, তবে মাদারবোর্ডের ছোট স্পিকার নির্দিষ্ট প্যাটার্নে বিপ সাউন্ড দেয় (যেমন: ৩টি শর্ট বিপ = মেমোরি এরর, ১টি লং ২টি শর্ট = ডিসপ্লে/গ্রাফিক্স এরর)।</li>
+                <li><strong>Hex Diagnostic LED (Seven-Segment Display):</strong> আধুনিক মাদারবোর্ড ও সার্ভারের গায়ে ২-ডিজিটের হেক্সাডেসিমেল কোড (যেমন: <code>00</code> = নো প্রসেসর, <code>55</code> = র‍্যাম নট ডিটেক্টেড, <code>AA</code> / <code>99</code> = নরমাল বুট) শো করে।</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="section-card">
+            <h2>🌐 ৪. এন্টারপ্রাইজ রিমোট ম্যানেজমেন্ট: Out-of-Band (OOB) / IPMI / iDRAC / iLO</h2>
+            <p>একজন সিস্টেম অ্যাডমিনিস্ট্রেটর সবসময় ফিজিক্যালি ডাটা সেন্টারে গিয়ে সার্ভারের সামনে দাঁড়িয়ে মনিটর আর কীবোর্ড লাগাতে পারেন না। সার্ভারগুলো শত শত মাইল দূরে ডাটা সেন্টার র‍্যাকে লক করা থাকে।</p>
+            <p>এর সমাধানের জন্য ব্যবহৃত হয় <strong>Out-of-Band (OOB) Remote Management</strong>।</p>
+
+            <h3>শীর্ষস্থানীয় এন্টারপ্রাইজ ওওবি কন্ট্রোলার:</h3>
+            <ul>
+                <li><strong>Dell iDRAC (Integrated Dell Remote Access Controller):</strong> ডেল সার্ভারের মাদারবোর্ডে বসানো নিজস্ব প্রসেসর ও র‍্যামযুক্ত স্বাধীন সিস্টেম।</li>
+                <li><strong>HPE iLO (Integrated Lights-Out):</strong> এইচপি প্রোলায়ান্ট সার্ভারের নিজস্ব ম্যানেজমেন্ট ইন্টারফেস।</li>
+                <li><strong>IPMI (Intelligent Platform Management Interface):</strong> ইউনিভার্সাল ওপেন স্ট্যান্ডার্ড প্রোটোকল।</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>💡 OOB ম্যানেজমেন্টের ম্যাজিক পাওয়ার:</strong><br>
+                ১. <strong>স্বতন্ত্র আইপি ও এনআইসি:</strong> সার্ভারের মাদারবোর্ডের পেছনে সম্পূর্ণ আলাদা একটি ডেডিকেটেড ইথারনেট পোর্ট থাকে, যার নিজস্ব আইপি অ্যাড্রেস থাকে।<br>
+                ২. <strong>ওএস ছাড়া রানিং:</strong> সার্ভারের মেইন উইন্ডোজ বা লিনাক্স ওএস যদি ক্র্যাশ করে (BSOD), এমনকি <em>সার্ভার যদি পাওয়ার অফও থাকে</em>, তবুও শুধু পাওয়ার কর্ড প্লাগ ইন থাকা অবস্থাতেই iDRAC/iLO ২৪/৭ সচল থাকে!<br>
+                ৩. <strong>Virtual KVM & Virtual Media:</strong> নিজের ব্রাউজার থেকে বসে সার্ভারের ফিজিক্যাল মনিটর ও কীবোর্ডের পূর্ণ অ্যাক্সেস পাওয়া যায়, বায়োস সেটিংসে ঢোকা যায়, এবং নিজের পিসির ISO ফাইলকে ভার্চুয়াল ডিভিডি হিসেবে মাউন্ট করে নতুন ওএস ইনস্টল করা যায়!
+            </div>
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="section-card">
+            <h2>🛠️ ৫. ফার্মওয়্যার ও সিকিউরিটি ইন্সপেকশন কমান্ডস</h2>
+
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <span>PowerShell - Check BIOS, UEFI, SecureBoot & TPM Status</span>
+                    <button class="copy-btn" onclick="copyText(this, 'Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersion, ReleaseDate
+Confirm-SecureBootUEFI
+Get-Tpm')">📋 Copy Command</button>
+                </div>
+                <pre># Check BIOS firmware manufacturer and version
+Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersion, ReleaseDate
+
+# Check if Secure Boot is enabled
+Confirm-SecureBootUEFI
+
+# Inspect TPM 2.0 readiness
+Get-Tpm</pre>
+            </div>
+
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <span>Linux Bash - Check IPMI Sensor Health & Remote BMC Info</span>
+                    <button class="copy-btn" onclick="copyText(this, 'sudo ipmitool bmc info
+sudo ipmitool sensor list')">📋 Copy Command</button>
+                </div>
+                <pre># View BMC (Baseboard Management Controller / iDRAC / iLO) details
+sudo ipmitool bmc info
+
+# Read live server hardware sensors (Temperature, Fan RPM, Voltages)
+sudo ipmitool sensor list</pre>
+            </div>
+        </div>
+
+        <div class="takeaway-card">
+            <h3>📱 Mobile Quick Takeaways (এক নজরে মনে রাখুন)</h3>
+            <ul>
+                <li><strong>UEFI vs BIOS:</strong> 64-বিট মডার্ন আর্কিটেকচার, দ্রুত বুট, এবং GPT ডিস্ক সাপোর্ট।</li>
+                <li><strong>Secure Boot:</strong> ডিজিটাল সার্টিফিকেটের মাধ্যমে বুটকিট ও কার্নেল ম্যালওয়্যার প্রতিহত করে।</li>
+                <li><strong>TPM 2.0:</strong> হার্ডওয়্যার লেভেলে বিটলকার এনক্রিপশন কী লক করে রাখে।</li>
+                <li><strong>iDRAC / iLO (OOB):</strong> সার্ভার অফ থাকলেও রিমোটলি ঘরে বসে সম্পূর্ণ পাওয়ার অন/অফ ও ভার্চুয়াল KVM নিয়ন্ত্রণ সম্ভব।</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function copyText(button, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = button.innerHTML;
+                button.innerHTML = '✅ Copied!';
+                button.style.backgroundColor = '#10b981';
+                setTimeout(() => {
+                    button.innerHTML = orig;
+                    button.style.backgroundColor = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

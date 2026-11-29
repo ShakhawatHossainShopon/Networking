@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <base href="/" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03. System Memory (RAM) Architecture & ECC Technology | Module 01</title>
+    <style>
+        :root {
+            --primary: #0f172a; --accent: #2563eb; --accent-light: #eff6ff;
+            --accent-border: #bfdbfe; --text-main: #0f172a; --text-muted: #64748b;
+            --bg-page: #f8fafc; --bg-card: #ffffff; --border: #e2e8f0;
+            --code-bg: #1e293b; --terminal-bg: #090d16; --success: #10b981; --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page); color: var(--text-main); line-height: 1.65; padding: 1.5rem 1rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .nav-bar { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-back {
+            display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent);
+            text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 0.85rem;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+        }
+        .topic-badge {
+            display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--accent);
+            background: var(--accent-light); border: 1px solid var(--accent-border);
+            padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase;
+        }
+        header.guide-header {
+            background: var(--bg-card); border: 1px solid var(--border); border-left: 5px solid var(--accent);
+            border-radius: 12px; padding: 1.75rem; margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+        }
+        header.guide-header h1 { font-size: 1.65rem; color: var(--primary); margin: 0.65rem 0 0.5rem 0; line-height: 1.35; }
+        header.guide-header .meta { font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 1.25rem; flex-wrap: wrap; }
+        .section-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.75rem; margin-bottom: 1.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+        .section-card h2 {
+            font-size: 1.3rem; color: var(--primary); margin-bottom: 1rem; padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-light); display: flex; align-items: center; gap: 0.5rem;
+        }
+        .section-card h3 { font-size: 1.1rem; color: #1e293b; margin: 1.25rem 0 0.5rem 0; }
+        .section-card p { margin-bottom: 1rem; color: #334155; font-size: 1rem; }
+        .section-card ul, .section-card ol { margin-left: 1.5rem; margin-bottom: 1rem; color: #334155; }
+        .section-card li { margin-bottom: 0.45rem; }
+        .info-box {
+            background: #f0fdf4; border-left: 4px solid var(--success); padding: 1rem 1.25rem;
+            border-radius: 6px; margin: 1.25rem 0; font-size: 0.95rem; color: #14532d;
+        }
+        .info-box.alert { background: #fffbeb; border-left-color: var(--warning); color: #78350f; }
+        .terminal-box {
+            position: relative; background: var(--terminal-bg); border-radius: 8px;
+            border: 1px solid #1e293b; margin: 1.25rem 0; overflow: hidden;
+        }
+        .terminal-header {
+            background: #111827; padding: 0.45rem 1rem; display: flex;
+            justify-content: space-between; align-items: center; font-size: 0.78rem;
+            color: #6ee7b7; border-bottom: 1px solid #1e293b; font-family: monospace;
+        }
+        .copy-btn {
+            background: #334155; color: #f8fafc; border: none; padding: 0.25rem 0.65rem;
+            border-radius: 4px; font-size: 0.75rem; cursor: pointer; font-weight: 500;
+            display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;
+        }
+        .copy-btn:hover { background: #475569; }
+        pre {
+            padding: 1.25rem; overflow-x: auto; color: #f8fafc;
+            font-family: "Consolas", "Courier New", Courier, monospace; font-size: 0.9rem; line-height: 1.55;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.92rem; }
+        th, td { padding: 0.65rem 0.85rem; text-align: left; border: 1px solid var(--border); }
+        th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+        tr:nth-child(even) td { background: #f8fafc; }
+        .takeaway-card {
+            background: #eff6ff; border: 1px solid var(--accent-border);
+            border-radius: 12px; padding: 1.5rem; margin-top: 2rem;
+        }
+        .takeaway-card h3 { color: var(--accent); font-size: 1.15rem; margin-bottom: 0.75rem; }
+        @media (max-width: 768px) {
+            body { padding: 0.75rem 0.5rem; font-size: 14px; }
+            .container { width: 100%; }
+            header.guide-header { padding: 1.25rem 1rem; }
+            header.guide-header h1 { font-size: 1.3rem; }
+            .section-card { padding: 1.15rem 0.85rem; }
+            .section-card h2 { font-size: 1.15rem; }
+            pre { font-size: 0.82rem; padding: 0.85rem; }
+            table { display: block; overflow-x: auto; white-space: nowrap; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <a href="index.html" class="nav-back">← Back to Tracker</a>
+            <span class="topic-badge">Module 01 • Topic 03</span>
+        </div>
+
+        <header class="guide-header">
+            <span class="topic-badge">Module 01: Hardware Fundamentals</span>
+            <h1>03. System Memory (RAM) Architecture & ECC Technology</h1>
+            <div class="meta">
+                <span>⏱️ Estimated Reading: 18 mins</span>
+                <span>🎯 Domain: Memory Subsystems, ECC Reliability & Server Performance</span>
+            </div>
+        </header>
+
+        <!-- SECTION 1 -->
+        <div class="section-card">
+            <h2>💾 ১. র্যান্ডম অ্যাক্সেস মেমোরি (RAM) ফান্ডামেন্টালস ও DDR ইভোলিউশন</h2>
+            <p>র‍্যাম হলো সিস্টেমের প্রাইমারি ভোলাটাইল মেমোরি (বিদ্যুৎ চলে গেলে ডেটা মুছে যায়)। প্রসেসর যেসব প্রোগ্রাম বা ডেটা নিয়ে বর্তমানে কাজ করে, তা দ্রুত অ্যাক্সেসের জন্য স্টোরেজ ড্রাইভ থেকে র‍্যামে লোড করা হয়।</p>
+            <p>আধুনিক কম্পিউটারে ব্যবহৃত হয় <strong>SDRAM (Synchronous Dynamic RAM)</strong>, যা সিস্টেম বাসের ক্লকের সাথে সিনক্রোনাইজ করে ডেটা পাঠায়। এর মধ্যে <strong>DDR (Double Data Rate)</strong> টেকনোলজি প্রতি ক্লক সাইকেলের রাইজিং ও ফলিং উভয় এজেই ডেটা ট্রান্সফার করে গতি দ্বিগুণ করে।</p>
+
+            <h3>DDR জেনারেশনসমূহের তুলনা</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>জেনারেশন</th>
+                        <th>অপারেটিং ভোল্টেজ</th>
+                        <th>স্ট্যান্ডার্ড স্পিড রেঞ্জ (MT/s)</th>
+                        <th>পিন সংখ্যা (Desktop DIMM)</th>
+                        <th>কী টেকনোলজি</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>DDR3</strong></td><td>1.5V (1.35V DDR3L)</td><td>800 – 2133 MT/s</td><td>240 pins</td><td>লিগ্যাসি সার্ভার ও পুরোনো পিসি</td></tr>
+                    <tr><td><strong>DDR4</strong></td><td>1.2V</td><td>2133 – 3200 MT/s</td><td>288 pins</td><td>কারেন্ট এন্টারপ্রাইজ স্ট্যান্ডার্ড</td></tr>
+                    <tr><td><strong>DDR5</strong></td><td>1.1V</td><td>4800 – 8400+ MT/s</td><td>288 pins (Notched differently)</td><td>Dual 32-bit Sub-channels + On-Die ECC</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="section-card">
+            <h2>🛡️ ২. এন্টারপ্রাইজ ECC মেমোরি (Error-Correcting Code)</h2>
+            <p>কসমিক রে (Cosmic radiation), আলফা পার্টিকেল এবং ইলেকট্রিক্যাল ম্যাগনেটিক ইন্টারফারেন্সের কারণে মেমোরি চিপের ইলেকট্রনিক চার্জ পরিবর্তিত হয়ে ০ (জিরো) থেকে ১ (ওয়ান) হয়ে যেতে পারে। একে <strong>Single-Bit Flip</strong> বলা হয়।</p>
+            <ul>
+                <li><strong>Non-ECC (সাধারন র‍্যাম):</strong> বিট ফ্লিপ হলে সিস্টেম ক্র্যাশ করে নীল পর্দা (BSOD) দেয় অথবা ডেটাবেজের ডেটা নিঃশব্দে নষ্ট (Silent Data Corruption) করে ফেলে।</li>
+                <li><strong>ECC Memory (সার্ভার র‍্যাম):</strong> এতে প্রতি ৬৪-বিট ডেটার সাথে অতিরিক্ত ৮-বিট <em>Hamming Code</em> প্যারিটি বিট থাকে। এর ফলে মেমোরি চিপ স্বয়ংক্রিয়ভাবে যেকোনো <strong>Single-Bit Error</strong> শনাক্ত করে লাইভ রানিং অবস্থাতেই ঠিক করে ফেলে এবং <strong>Multi-Bit Error</strong> শনাক্ত করে সিস্টেমকে আনএক্সপেক্টেড ডেটা করাপশন থেকে বাঁচায়।</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>কেন ব্যাংকিং ও ডাটা সেন্টারে ECC বাধ্যতামূলক?</strong><br>
+                একটি ব্যাংকের ডাটাবেজে যদি একজন গ্রাহকের ব্যালেন্স <code>00000000</code> থেকে বিট ফ্লিপ হয়ে <code>00010000</code> হয়ে যায়, তবে কোনো নোটিশ ছাড়াই বড় ধরনের আর্থিক অমিল ঘটবে। ECC মেমোরি এই জাতীয় অদৃশ্য সমস্যা বন্ধ করে।
+            </div>
+
+            <h3>RDIMM (Registered) বনাম UDIMM (Unbuffered)</h3>
+            <p>বড় সার্ভারে যখন শত শত গিগাবাইট র‍্যাম (যেমন 128GB, 256GB বা 1TB) লাগানো হয়, তখন মাদারবোর্ডের মেমোরি কন্ট্রোলারের ওপর প্রচুর ইলেকট্রিক্যাল লোড পড়ে।</p>
+            <ul>
+                <li><strong>UDIMM (Unbuffered):</strong> প্রসেসর সরাসরি র‍্যাম চিপের সাথে যোগাযোগ করে। সাধারণ ডেস্কটপে সর্বোচ্চ ৪টি স্লট পর্যন্ত চালানো যায়।</li>
+                <li><strong>RDIMM (Registered / Buffered):</strong> মেমোরি মডিউলে একটি অতিরিক্ত হার্ডওয়্যার রেজিস্টার (Buffer) থাকে যা এড্রেস এবং কন্ট্রোল সিগন্যালকে রি-ড্রাইভ করে। এর ফলে সিপিইউ মেমোরি কন্ট্রোলারের লোড কমে এবং একটি সার্ভারে ১৬ থেকে ৩২টি র‍্যাম স্টিক স্থিতিশীলভাবে রান করানো যায়।</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="section-card">
+            <h2>🏎️ ৩. মেমোরি চ্যানেল ও ব্যান্ডউইথ (Single vs Dual vs Quad vs 8-Channel)</h2>
+            <p>একটি একক মেমোরি চ্যানেলের বাস উইডথ হলো <strong>64-bit</strong>। মেমোরি কন্ট্রোলার যদি একাধিক চ্যানেলে সমান্তরালে ডেটা পাঠাতে পারে, তবে সামগ্রিক মেমোরি ব্যান্ডউইথ নাটকীয়ভাবে বৃদ্ধি পায়।</p>
+            <ul>
+                <li><strong>Dual-Channel:</strong> সাধারণ ডেস্কটপে ২টি চ্যানেল (128-bit বাস)। র‍্যাম দুটি ভিন্ন কালারের স্লটে (Channel A & B) পেয়ারে লাগাতে হয়।</li>
+                <li><strong>Quad-Channel:</strong> হাই-এন্ড ওয়ার্কস্টেশন (Intel Xeon W, AMD Threadripper) এ ৪টি স্বাধীন মেমোরি চ্যানেল (256-bit বাস)।</li>
+                <li><strong>Octa-Channel (8-Channel):</strong> এন্টারপ্রাইজ সার্ভার প্রসেসর (AMD EPYC, Intel Xeon Scalable) এ প্রতি সকেটে ৮টি ডেডিকেটেড মেমোরি চ্যানেল থাকে, যা প্রতি সেকেন্ডে 300+ GB মেমোরি ব্যান্ডউইথ সরবরাহ করে!</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="section-card">
+            <h2>🔄 ৪. ভার্চুয়াল মেমোরি, Paging ও Linux Swap মেকানিজম</h2>
+            <p>যখন ফিজিক্যাল র‍্যামের ধারণক্ষমতা প্রায় শেষ হয়ে যায়, তখন অপারেটিং সিস্টেম যাতে অ্যাপ্লিকেশন ক্র্যাশ না করে, তাই স্টোরেজ ড্রাইভের (SSD/HDD) একটি অংশকে মেমোরির বর্ধিতাংশ হিসেবে ব্যবহার করে।</p>
+            <ul>
+                <li><strong>Windows Paging File:</strong> রুটে লুকায়িত <code>pagefile.sys</code> এর মাধ্যমে মেমোরি পেজগুলো হার্ডডিস্কে রাইট করা হয়।</li>
+                <li><strong>Linux Swap:</strong> একটি ডেডিকেটেড সোয়াপ পার্টিশন বা সোয়াপ ফাইল (<code>/swapfile</code>)। লিনাক্সে মেমোরি ম্যানেজমেন্টের <em>swappiness</em> কার্নেল প্যারামিটার দিয়ে নিয়ন্ত্রণ করা যায়।</li>
+            </ul>
+
+            <div class="info-box alert">
+                <strong>⚠️ পারফরম্যান্স সতর্কতা:</strong><br>
+                SSD যতই দ্রুত হোক না কেন, ফিজিক্যাল DDR4/DDR5 র‍্যামের গতি এর চেয়ে ৫০ থেকে ১০০ গুণ বেশি! সার্ভার যদি অতিরিক্ত সোয়াপিং শুরু করে (Thrashing), তবে সিস্টেমের রেসপন্স টাইম অত্যন্ত স্লো হয়ে পড়বে। প্রোডাকশন সার্ভারে কখনোই পর্যাপ্ত র‍্যামের বিকল্প হিসেবে সোয়াপ ব্যবহার করা উচিত নয়।
+            </div>
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="section-card">
+            <h2>🛠️ ৫. মেমোরি ইন্সপেকশন কমান্ড লাইন টুলস</h2>
+
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <span>PowerShell - Check RAM Slots, Speed, and Part Numbers</span>
+                    <button class="copy-btn" onclick="copyText(this, 'Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Capacity, Speed, MemoryType, Manufacturer, PartNumber')">📋 Copy Command</button>
+                </div>
+                <pre>Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Capacity, Speed, MemoryType, Manufacturer, PartNumber</pre>
+            </div>
+
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <span>Linux Bash - Check Memory & ECC Status</span>
+                    <button class="copy-btn" onclick="copyText(this, 'free -h
+sudo dmidecode -t memory | grep -E "(Size:|Speed:|Error Correction Type:|Type:)"')">📋 Copy Command</button>
+                </div>
+                <pre># Check total memory and current swap usage
+free -h
+
+# Check detailed slot configuration and ECC status
+sudo dmidecode -t memory | grep -E "(Size:|Speed:|Error Correction Type:|Type:)"</pre>
+            </div>
+        </div>
+
+        <div class="takeaway-card">
+            <h3>📱 Mobile Quick Takeaways (এক নজরে মনে রাখুন)</h3>
+            <ul>
+                <li><strong>DDR4 vs DDR5:</strong> 1.2V বনাম 1.1V; DDR5-এ ইন্টারনাল অন-ডাই ইপিসি ও ডুয়াল 32-বিট সাব-চ্যানেল থাকে।</li>
+                <li><strong>ECC Memory:</strong> সিঙ্গেল-বিট ফ্লিপ স্বয়ংক্রিয়ভাবে সারিয়ে ফেলে এন্টারপ্রাইজ ডাটাবেজ সুরক্ষিত রাখে।</li>
+                <li><strong>RDIMM:</strong> রেজিস্টার্ড বাফার ব্যবহার করে মেমোরি কন্ট্রোলারের ওপর লোড কমিয়ে বহু র‍্যাম স্লট চালাতে সাহায্য করে।</li>
+                <li><strong>Multi-Channel:</strong> একক স্টিকের চেয়ে পেয়ারে বা কোয়াড চ্যানেলে র‍্যাম বসালে মেমোরি ব্যান্ডউইথ দ্বিগুণ হয়।</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function copyText(button, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = button.innerHTML;
+                button.innerHTML = '✅ Copied!';
+                button.style.backgroundColor = '#10b981';
+                setTimeout(() => {
+                    button.innerHTML = orig;
+                    button.style.backgroundColor = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
