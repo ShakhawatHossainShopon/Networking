@@ -1,10 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": ".",
-  "cleanUrls": false,
-  "rewrites": [
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/public/index.html", "destination": "/index.html" },
-    { "source": "/public", "destination": "/index.html" }
+  "redirects": [
+    { "source": "/", "destination": "/index.html", "permanent": false },
+    { "source": "/public", "destination": "/index.html", "permanent": false },
+    { "source": "/public/index.html", "destination": "/index.html", "permanent": false }
   ]
 }
